@@ -1176,8 +1176,8 @@ const toExamples = () => openTopic(TopicName.Examples);
 
             <div class="subheadline q-mt-md">
               <p class="q-ma-none">
-                I find where visitors get confused, stall, or stop trusting it,
-                <b class="fix-it">and fix it.</b>
+                I find where visitors get confused, stall, or stop trusting it, and
+                <b class="fix-it">fix it</b>.
               </p>
             </div>
 
@@ -1829,11 +1829,8 @@ const toExamples = () => openTopic(TopicName.Examples);
 
       /* Intentional break: the promise lands on its own line. */
       .fix-it {
-        font-weight: 700;
-
-        @media (min-width: tokens.$breakpoint-lg) {
-          display: block;
-        }
+        font-weight: 900;
+        text-decoration: underline;
       }
 
       .subheadline {
