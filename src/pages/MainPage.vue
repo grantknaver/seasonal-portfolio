@@ -24,6 +24,8 @@ import gsap from 'gsap';
 import ScrollCue from '../components/ScrollCue.vue';
 import LoomIntro from '../components/LoomIntro.vue';
 import ClosingSection from '../components/ClosingSection.vue';
+import SymptomsSection from '../components/SymptomsSection.vue';
+import CommonQuestions from '../components/CommonQuestions.vue';
 import { INTRO_LOOM_URL } from '../shared/constants/loom';
 import { openTeardownBooking } from 'src/shared/constants/booking';
 import { CLIENT_RESULTS } from 'src/shared/constants/clientResults';
@@ -1168,11 +1170,13 @@ const toExamples = () => openTopic(TopicName.Examples);
               150 product reviews for technical founders
             </p>
 
-            <h1 class="headline text-h1 q-mt-none q-mb-md">LESS TO FIGURE OUT. MORE TO ACT ON.</h1>
+            <h1 class="headline text-h1 q-mt-none q-mb-md">
+              YOUR PRODUCT WORKS. PEOPLE JUST DON’T GET IT FAST ENOUGH.
+            </h1>
 
             <div class="subheadline q-mt-md">
               <p class="q-ma-none">
-                I find where people get stuck in your product,
+                I find where visitors get confused, stall, or stop trusting it,
                 <b class="fix-it">and fix it.</b>
               </p>
             </div>
@@ -1186,7 +1190,7 @@ const toExamples = () => openTopic(TopicName.Examples);
                 no-caps
                 unelevated
               >
-                <span class="text-body-2">Get my free Decision Snapshot</span>
+                <span class="text-body-2">Book a free 20-minute call</span>
               </q-btn>
               <!-- Secondary: for people who want to see what they'd get before booking. -->
               <a
@@ -1203,13 +1207,10 @@ const toExamples = () => openTopic(TopicName.Examples);
         </div>
 
         <p class="proofs-caption q-mb-none">
-          <!-- What the free offer actually gives you, right under the button that books it. -->
+          <!-- What the free call actually gives you, right under the button that books it. -->
           <span class="gets-row">
-            <b>Your free Decision Snapshot:</b>
-            <span>2–3 key issues</span>
-            <span>An annotated screenshot</span>
-            <span>Patterns that point the way</span>
-            <span>The next decision to make</span>
+            <b>Free, no prep.</b>
+            <span>You’ll leave with one or two ideas either way.</span>
           </span>
           <button type="button" class="see-work" @click="toExamples()">See the work &rarr;</button>
         </p>
@@ -1315,6 +1316,8 @@ const toExamples = () => openTopic(TopicName.Examples);
          being cut off where the section slides up over it. -->
     <div class="hero-fade" aria-hidden="true"></div>
     <LoomIntro v-if="showLoomIntro" />
+    <!-- Sound familiar? The problems founders describe, in their words, with the fix for each. -->
+    <SymptomsSection />
     <div class="section-transition"></div>
     <section ref="trustSectionRef" class="trust-section">
       <!-- Exhale cloud: very light glow that blooms from behind the photo on each out-breath. -->
@@ -1390,6 +1393,9 @@ const toExamples = () => openTopic(TopicName.Examples);
 
     <!-- The close: where to start, and the route your answer takes. -->
     <ClosingSection @message="toContact()" />
+
+    <!-- The questions that stall people before they book. -->
+    <CommonQuestions />
 
     <!-- Desktop: after the hero, the menu moves to a rail under the logo and stays there. -->
     <nav

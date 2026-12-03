@@ -395,7 +395,7 @@ onBeforeUnmount(() => {
     <p class="loom-intro__next q-ma-none" :class="{ 'is-in': resultsIn || scrubMode }">
       Want to see where your product is losing people?
       <button type="button" class="loom-intro__cta" @click="openTeardownBooking()">
-        Get my free Decision Snapshot <span aria-hidden="true">&rarr;</span>
+        Book a free 20-minute call <span aria-hidden="true">&rarr;</span>
       </button>
     </p>
   </section>

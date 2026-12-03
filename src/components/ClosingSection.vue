@@ -32,9 +32,8 @@ const gets = [
 ];
 
 const steps = [
-  'You send one screen, flow, or AI feature.',
-  'I review it before we meet.',
-  'We walk through what matters most, live.',
+  'Book a free 20-minute call. No prep.',
+  'Tell me what worries you most. I’ll share one or two ideas on the spot.',
 ];
 
 const nodes = [
@@ -340,14 +339,14 @@ onBeforeUnmount(() => {
     <span class="closing__glow" aria-hidden="true"></span>
     <div class="closing__inner">
       <div class="closing__copy">
-        <p class="closing__eyebrow q-ma-none">The free Decision Snapshot</p>
+        <p class="closing__eyebrow q-ma-none">How it works</p>
         <h2 id="closing-title" class="closing__title q-ma-none">
-          Show me one surface. I’ll show you where people get stuck.
+          Get the first version right, then keep improving it.
         </h2>
         <ol class="closing__steps q-ma-none">
           <li v-for="st in steps" :key="st">{{ st }}</li>
           <li class="closing__steps-last">
-            Within 24 hours, you get a short Snapshot with:
+            If it’s worth going further, I put together a Decision Snapshot on exactly that:
             <ul class="gets q-ma-none">
               <li v-for="g in gets" :key="g">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" /></svg>
@@ -363,14 +362,15 @@ onBeforeUnmount(() => {
         </ol>
         <div class="closing__cta">
           <button type="button" class="closing__book" @click="openTeardownBooking()">
-            Get my free Decision Snapshot <span aria-hidden="true">&rarr;</span>
+            Book a free 20-minute call <span aria-hidden="true">&rarr;</span>
           </button>
           <button type="button" class="closing__msg" @click="emit('message')">
             or send me a message
           </button>
         </div>
         <p class="closing__meta q-ma-none">
-          Free · 20 minutes. If I don’t see anything meaningful enough to pursue, I’ll tell you.
+          Free · 20 minutes · no prep. Launching a new version soon? That’s the best time: the first
+          screen is cheapest to fix before people see it.
         </p>
       </div>
 
