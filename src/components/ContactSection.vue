@@ -38,7 +38,7 @@ const { isHuman, packageInterestText } = storeToRefs(mainStore);
 const { lgBreakpoint, width } = useViewport();
 const isResponsive = computed(() => width.value < lgBreakpoint);
 
-/* One way to start: a free Decision Snapshot. Scope (Diagnostic or build) gets discussed there.
+/* One way to start: a free 20-minute call. A Snapshot, Diagnostic or build gets discussed there.
    Anyone who already knows what they want can send a message instead. */
 const BOOKING_URL = TEARDOWN_BOOKING_URL;
 const formRef = ref<HTMLElement | null>(null);
@@ -128,23 +128,22 @@ const sendEmail = async () => {
   >
     <div class="contact-sheet">
       <header class="contact-intro">
-        <p class="kicker q-mt-none q-mb-sm">I find where people get stuck in your product, and fix it.</p>
-        <h1 class="q-mt-none q-mb-md">Start with a free Decision Snapshot.</h1>
+        <p class="kicker q-mt-none q-mb-sm">Your product works. People just don’t get it fast enough.</p>
+        <h1 class="q-mt-none q-mb-md">Start with a free 20-minute call.</h1>
         <p class="lead q-ma-none">
-          A free, focused review of one screen of your product. I study it before we meet, walk you
-          through what matters most on a 20-minute call, and within 24 hours send you a short
-          Snapshot your team can use.
+          Tell me what worries you most about your product. I’ll share one or two ideas on the spot.
+          If it’s worth going further, I put together a Decision Snapshot on exactly that.
         </p>
       </header>
 
       <div class="book">
         <q-btn class="book__btn btn-primary" color="accent" size="lg" no-caps unelevated @click="bookTeardown">
-          <span class="text-body-2">Get my free Decision Snapshot</span>
+          <span class="text-body-2">Book a free 20-minute call</span>
         </q-btn>
         <div class="book__info">
-          <span class="book__meta">Free · 20 minutes · just send one link</span>
+          <span class="book__meta">Free · 20 minutes · no prep</span>
           <span class="book__note">
-            When you book, add the page, screen, or URL you’d like me to focus on.
+            Bring whoever decides. If a co-founder signs off, it saves a second round.
           </span>
         </div>
       </div>
@@ -152,9 +151,9 @@ const sendEmail = async () => {
       <!-- What every attendee leaves with. -->
       <div class="takeaway">
         <div class="takeaway__copy">
-          <p class="takeaway__title q-ma-none">Within 24 hours: a Snapshot your team can use</p>
+          <p class="takeaway__title q-ma-none">If we go further: a Snapshot your team can use</p>
           <ul class="takeaway__list q-ma-none">
-            <li><b>2–3 highest-leverage issues</b> on the surface you sent</li>
+            <li><b>2–3 highest-leverage issues</b> in the part that worries you most</li>
             <li><b>One annotated screenshot</b> showing where the friction appears</li>
             <li>
               <b>1–3 pattern directions</b> from my Pattern Index, a library of interaction

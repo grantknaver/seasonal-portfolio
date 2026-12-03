@@ -4,6 +4,7 @@ import { useMainStore } from '../stores/main';
 import { hasScrollbar } from 'src/shared/utils/hasScrollbar';
 import { useViewport } from 'src/shared/utils/viewWidth';
 import { TopicName } from 'src/shared/constants/topicName';
+import { openTeardownBooking } from 'src/shared/constants/booking';
 
 const mainStore = useMainStore();
 
@@ -11,7 +12,6 @@ const { lgBreakpoint, width } = useViewport();
 const isResponsive = computed(() => width.value < lgBreakpoint);
 
 /* Works on every layout: MainPage syncs its mobile/tablet accordion to activeTopic. */
-const toContact = () => mainStore.SET_ACTIVE_TOPIC(TopicName.Contact);
 
 const toExamples = () => mainStore.SET_ACTIVE_TOPIC(TopicName.Examples);
 
@@ -34,8 +34,12 @@ const fits = [
 
 const steps = [
   {
-    label: 'Free Decision Snapshot',
-    text: 'A focused review of one surface: I study it before we talk, walk you through 2–3 observations, then send a short written Snapshot within 24 hours.',
+    label: 'Free 20-minute call',
+    text: 'Tell me what worries you most. I’ll share one or two ideas on the spot. No prep.',
+  },
+  {
+    label: 'Decision Snapshot, if it’s worth going further',
+    text: 'A focused review of exactly that: the key issues, annotated screenshots, and the next decision to make.',
   },
   {
     label: 'Diagnostic, only if needed',
@@ -95,8 +99,8 @@ onBeforeUnmount(() => {
           I make complex technical products easy to understand, trust, and act on.
         </h1>
         <p class="lead q-ma-none">
-          I find where people get stuck in your product, and fix it. Designed and built by one
-          person.
+          I find where people get confused, stall, or stop trusting your product, and fix it.
+          Designed and built by one person.
         </p>
       </header>
 
@@ -169,8 +173,8 @@ onBeforeUnmount(() => {
 
       <!-- CTAs -->
       <div class="about-ctas">
-        <q-btn class="about-cta btn-primary" color="accent" size="lg" no-caps unelevated @click="toContact">
-          <span class="text-body-2">Let’s talk</span>
+        <q-btn class="about-cta btn-primary" color="accent" size="lg" no-caps unelevated @click="openTeardownBooking()">
+          <span class="text-body-2">Book a free 20-minute call</span>
         </q-btn>
         <q-btn class="about-cta about-cta--ghost" flat no-caps size="lg" @click="toExamples">
           <span class="text-body-2">See it in action &rarr;</span>

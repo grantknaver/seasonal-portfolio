@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-/* The decision tree: everyone starts with a free Decision Snapshot, then takes the path that fits.
+/* The decision tree: everyone starts with a free 20-minute call, then takes the path that fits.
    Nobody has to buy a Diagnostic first. */
 withDefaults(defineProps<{ compact?: boolean }>(), { compact: false });
 </script>
@@ -8,8 +8,8 @@ withDefaults(defineProps<{ compact?: boolean }>(), { compact: false });
   <div class="paths" :class="{ 'paths--compact': compact }">
     <div class="paths__start">
       <span class="node node--start">
-        <b>Free Decision Snapshot</b>
-        <small>One screen · a short written Snapshot</small>
+        <b>Free 20-minute call</b>
+        <small>No prep · a Decision Snapshot if it’s worth going further</small>
       </span>
       <i class="stem" aria-hidden="true"></i>
       <span class="question">Do you know what needs to change?</span>

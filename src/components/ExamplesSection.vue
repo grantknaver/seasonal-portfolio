@@ -2,8 +2,6 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
 import { mdiOpenInNew, mdiPlayCircleOutline } from '@quasar/extras/mdi-v7';
 import { useViewport } from '../shared/utils/viewWidth';
-import { useMainStore } from '../stores/main';
-import { TopicName } from 'src/shared/constants/topicName';
 import { type PictureData } from '../shared/types/pictureData';
 
 import agentgateA from 'src/assets/examples/agentgate-a.jpg?w=720;1200&format=avif;webp;jpg&as=picture';
@@ -18,13 +16,12 @@ import whenthenA from 'src/assets/examples/whenthen-a.jpg?w=720;1200&format=avif
 import whenthenB from 'src/assets/examples/whenthen-b.jpg?w=720;1200&format=avif;webp;jpg&as=picture';
 import robotA from 'src/assets/examples/robot-a.jpg?w=720;1200&format=avif;webp;jpg&as=picture';
 import PatternIndexLink from './PatternIndexLink.vue';
+import { openTeardownBooking } from 'src/shared/constants/booking';
 
-const mainStore = useMainStore();
 const { lgBreakpoint, width } = useViewport();
 const isResponsive = computed(() => width.value < lgBreakpoint);
 
 /* Works on every layout: MainPage syncs its mobile/tablet accordion to activeTopic. */
-const toContact = () => mainStore.SET_ACTIVE_TOPIC(TopicName.Contact);
 
 const ROBOT_URL = 'https://robot-narrator.pages.dev/';
 
@@ -51,7 +48,7 @@ const items: ShowcaseItem[] = [
   {
     id: 'agentgate',
     title: 'AgentGate',
-    kind: 'Concept build',
+    kind: 'Working build',
     tags: ['AI legibility', 'Trust'],
     what: 'AI governance for autonomous agents. A $1,200 refund request has to clear identity, authority, and policy before it can execute.',
     why: 'Every team adopting AI agents is asking what the agent is allowed to do, and whether they can see why. This makes the answer readable at a glance.',
@@ -66,7 +63,7 @@ const items: ShowcaseItem[] = [
   {
     id: 'whenthen',
     title: 'WhenThen',
-    kind: 'Concept build',
+    kind: 'Working build',
     tags: ['Clarity'],
     what: 'A launch page for a guide on behaviour verification: proving that software does exactly what its spec says, at massive scale.',
     why: 'As AI writes and runs more of our software, proof is what people rely on. This takes a dense technical idea and makes it graspable in one screen.',
@@ -81,7 +78,7 @@ const items: ShowcaseItem[] = [
   {
     id: 'futureframe',
     title: 'Futureframe',
-    kind: 'Concept build',
+    kind: 'Working build',
     tags: ['AI legibility'],
     what: 'AI age projection where the signals behind the result stay visible, and uncertainty is disclosed instead of hidden.',
     why: 'AI feels like a black box when people only see the answer. Showing the “why” is what makes it believable.',
@@ -108,7 +105,7 @@ const items: ShowcaseItem[] = [
   {
     id: 'fizzco',
     title: 'Fizzco',
-    kind: 'Concept build',
+    kind: 'Working build',
     tags: ['Clarity'],
     what: 'A launch page where the product assembles as you scroll.',
     why: 'When the product is the message, showing beats telling. The offer lands before a word is read.',
@@ -208,8 +205,9 @@ onBeforeUnmount(() => {
         <p class="kicker q-mt-none q-mb-sm">Examples</p>
         <h1 class="q-mt-none q-mb-md">Find the problem. Plan the fix. Build it.</h1>
         <p class="lead q-ma-none">
-          Finding the problem is half the work. Building the fix is the other half, and it’s most of
-          what I do.
+          Each build below answers a problem founders bring to me: agents nobody can trust, AI that
+          gives answers with no why, big ideas that take too long to get. All of them are live.
+          Click through any one; it’s the level of finish your fix gets.
         </p>
         <p class="quality q-mt-md q-mb-none">
           <span class="quality__mark" aria-hidden="true">&#10003;</span>
@@ -336,9 +334,9 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="ex-close">
-        <p class="q-ma-none"><b>Know what needs fixing?</b> Let’s talk about building it. <b>Not sure yet?</b> Start with a free Decision Snapshot.</p>
-        <q-btn class="ex-cta btn-primary" color="accent" size="lg" no-caps unelevated @click="toContact">
-          <span class="text-body-2">Let’s talk</span>
+        <p class="q-ma-none"><b>See your problem here?</b> Book a free 20-minute call. We’ll work out whether it needs a closer look or is ready to build.</p>
+        <q-btn class="ex-cta btn-primary" color="accent" size="lg" no-caps unelevated @click="openTeardownBooking()">
+          <span class="text-body-2">Book a free 20-minute call</span>
         </q-btn>
       </div>
     </div>

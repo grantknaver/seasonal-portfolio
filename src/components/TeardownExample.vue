@@ -10,8 +10,8 @@ import SampleSnapshotPreview from './SampleSnapshotPreview.vue';
 <template>
   <div class="teardown">
     <p class="how q-ma-none">
-      You send one screen. I review it before we meet, walk you through it on a 20-minute call,
-      and within 24 hours send you a short Snapshot your team can use. Here’s one:
+      After a free 20-minute call, if it’s worth going further, I review exactly what worries you
+      and walk you through what I find. The written Snapshot is yours to keep. Here’s one:
     </p>
     <SampleSnapshotPreview />
   </div>

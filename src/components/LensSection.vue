@@ -7,6 +7,7 @@ import { type LensDetails } from '../shared/types/lensDetails';
 import { useViewport } from '../shared/utils/viewWidth';
 import { useMainStore } from '../stores/main';
 import { TopicName } from '../shared/constants/topicName';
+import { openTeardownBooking } from 'src/shared/constants/booking';
 import ProcessPaths from './ProcessPaths.vue';
 import TeardownExample from './TeardownExample.vue';
 import SampleDiagnostic from './SampleDiagnostic.vue';
@@ -18,7 +19,6 @@ const { lgBreakpoint, width } = useViewport();
 const isResponsive = computed(() => width.value < lgBreakpoint);
 
 /* Works on every layout: MainPage syncs its mobile/tablet accordion to activeTopic. */
-const toContact = () => mainStore.SET_ACTIVE_TOPIC(TopicName.Contact);
 const toExamples = () => mainStore.SET_ACTIVE_TOPIC(TopicName.Examples);
 
 /* One section open at a time keeps the panel short. "How it starts" is open by default. */
@@ -26,12 +26,12 @@ const chapters = [
   {
     id: 'lens-paths',
     title: 'How it starts',
-    sub: 'Everyone starts the same way. What happens next depends on what you already know.',
+    sub: 'Everyone starts with a free 20-minute call. What happens next depends on what you already know.',
   },
   {
     id: 'lens-teardown',
     title: 'What a Decision Snapshot looks like',
-    sub: 'A free, focused review of one screen, and the short Snapshot you get within 24 hours.',
+    sub: 'If it’s worth going further after the call, this is what you get: a focused review of exactly what worries you.',
   },
   {
     id: 'lens-lenses',
@@ -405,11 +405,11 @@ onBeforeUnmount(() => io?.disconnect());
       <div class="lens-close">
         <p class="q-ma-none">
           <b>Priority clear? I build the fix.</b> Not sure yet? A Diagnostic finds it first. Either
-          way, it starts with a free Decision Snapshot.
+          way, it starts with a free 20-minute call.
         </p>
         <div class="lens-close__btns">
-          <q-btn class="lens-cta btn-primary" color="accent" size="lg" no-caps unelevated @click="toContact">
-            <span class="text-body-2">Get my free Decision Snapshot</span>
+          <q-btn class="lens-cta btn-primary" color="accent" size="lg" no-caps unelevated @click="openTeardownBooking()">
+            <span class="text-body-2">Book a free 20-minute call</span>
           </q-btn>
           <q-btn class="lens-cta lens-cta--ghost" flat no-caps size="lg" @click="toExamples">
             <span class="text-body-2">See the builds</span>
