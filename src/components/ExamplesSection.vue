@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
+import gsap from 'gsap';
 import { mdiOpenInNew, mdiPlayCircleOutline } from '@quasar/extras/mdi-v7';
 import { useViewport } from '../shared/utils/viewWidth';
 import { type PictureData } from '../shared/types/pictureData';
@@ -18,6 +19,9 @@ import robotA from 'src/assets/examples/robot-a.jpg?w=720;1200&format=avif;webp;
 import PatternIndexLink from './PatternIndexLink.vue';
 import { openTeardownBooking } from 'src/shared/constants/booking';
 
+const props = defineProps<{ preview?: boolean }>();
+const emit = defineEmits<{ 'show-all': [] }>();
+
 const { lgBreakpoint, width } = useViewport();
 const isResponsive = computed(() => width.value < lgBreakpoint);
 
@@ -32,8 +36,6 @@ interface ShowcaseItem {
   tags: string[];
   what: string;
   why: string;
-  /** How momentum (motion, pacing, sequence) is used to make the point stick. */
-  momentum: string;
   url: string;
   /** Before / after frames. The card resolves from a to b. */
   a: PictureData;
@@ -48,11 +50,10 @@ const items: ShowcaseItem[] = [
   {
     id: 'agentgate',
     title: 'AgentGate',
-    kind: 'Working build',
+    kind: 'Demo',
     tags: ['AI legibility', 'Trust'],
-    what: 'AI governance for autonomous agents. A $1,200 refund request has to clear identity, authority, and policy before it can execute.',
-    why: 'Every team adopting AI agents is asking what the agent is allowed to do, and whether they can see why. This makes the answer readable at a glance.',
-    momentum: 'Each scroll resolves one check, so confidence builds in the same order the system grants permission.',
+    what: 'Can an AI agent approve a $1,200 refund? Follow the request to see which checks give the agent permission to act.',
+    why: 'The team can review the agent’s identity, its authority, and the policy behind the decision before handing it this kind of work.',
     url: 'https://agentgate-bpb.pages.dev/',
     a: agentgateA,
     b: agentgateB,
@@ -63,11 +64,10 @@ const items: ShowcaseItem[] = [
   {
     id: 'whenthen',
     title: 'WhenThen',
-    kind: 'Working build',
+    kind: 'Demo',
     tags: ['Clarity'],
-    what: 'A launch page for a guide on behaviour verification: proving that software does exactly what its spec says, at massive scale.',
-    why: 'As AI writes and runs more of our software, proof is what people rely on. This takes a dense technical idea and makes it graspable in one screen.',
-    momentum: 'Given, when, then drift in the background, then resolve into one clear next step: get the guide.',
+    what: 'Help readers decide whether a technical guide is worth their time. The launch page shows what the free guide covers and puts the PDF download beside that explanation.',
+    why: 'The “given, when, then” sequence gives readers a way into software verification before they open the guide.',
     url: 'https://when-then.pages.dev/',
     a: whenthenA,
     b: whenthenB,
@@ -78,11 +78,10 @@ const items: ShowcaseItem[] = [
   {
     id: 'futureframe',
     title: 'Futureframe',
-    kind: 'Working build',
+    kind: 'Demo',
     tags: ['AI legibility'],
-    what: 'AI age projection where the signals behind the result stay visible, and uncertainty is disclosed instead of hidden.',
-    why: 'AI feels like a black box when people only see the answer. Showing the “why” is what makes it believable.',
-    momentum: 'Scrolling moves you through time, so the result never arrives without its reasons.',
+    what: 'Explore how a face might change with age. As you move through the years, the projection shows which features change and where the estimate becomes less certain.',
+    why: 'Showing the assumptions alongside the image gives users a way to judge how much weight to give an AI result.',
     url: 'https://futureframe-8ep.pages.dev/',
     a: futureframeA,
     b: futureframeB,
@@ -92,11 +91,10 @@ const items: ShowcaseItem[] = [
   {
     id: 'robot',
     title: 'Readbot',
-    kind: 'Interactive build',
+    kind: 'Interactive demo',
     tags: ['AI legibility'],
-    what: 'An AI narrator that visibly reads along. Pick a voice and press play.',
-    why: 'AI audio is invisible by default. Visible feedback shows the system is working, and who is speaking.',
-    momentum: 'Motion tracks the audio in real time, so you always know where the story is.',
+    what: 'Give readers a way to listen. Choose a narrator and press play to hear the story while the robot’s mouth moves with the voice.',
+    why: 'Playback controls and elapsed time help listeners pause, resume, or start the reading again.',
     url: ROBOT_URL,
     a: robotA,
     stateA: 'Try it here',
@@ -105,11 +103,10 @@ const items: ShowcaseItem[] = [
   {
     id: 'fizzco',
     title: 'Fizzco',
-    kind: 'Working build',
+    kind: 'Demo',
     tags: ['Clarity'],
-    what: 'A launch page where the product assembles as you scroll.',
-    why: 'When the product is the message, showing beats telling. The offer lands before a word is read.',
-    momentum: 'One scroll builds the product, so understanding arrives before the copy does.',
+    what: 'See what comes in a Fizzco 12-pack as it comes together on scroll. Shoppers can recognize the Yuzu Lime flavor, pack size, and offer before choosing “Shop Now.”',
+    why: 'The sequence connects the product image to the buying decision on the same page.',
     url: 'https://fizzco.pages.dev/',
     a: fizzcoA,
     b: fizzcoB,
@@ -121,9 +118,8 @@ const items: ShowcaseItem[] = [
     title: 'Seasons',
     kind: 'Motion study',
     tags: ['Clarity'],
-    what: 'Four seasons, each with its own weather, pace, and palette, switchable in one tap.',
-    why: 'Atmosphere only helps if it never competes with the content. This is the restraint behind every animation I ship.',
-    momentum: 'Each season sets its own pace, carrying mood without stealing focus.',
+    what: 'Switch between four seasons and see the same screen respond with a different palette and weather. The change makes the selected season immediately visible.',
+    why: 'The controls stay in place as the scene changes, so visitors can compare seasons without losing their bearings.',
     url: 'https://seasonal-example.pages.dev/',
     a: seasonalA,
     b: seasonalB,
@@ -134,12 +130,12 @@ const items: ShowcaseItem[] = [
 
 const featured = items.filter((i) => i.featured);
 
-/* The same kinds of problems the sample Diagnostic (AegisFlow) finds, each matched to a real build. */
+/* Connect common product opportunities to the corresponding live demo. */
 const bridge = [
-  { id: 'agentgate', lens: 'Trust', finding: '“Ready” shows before the work is actually done', build: 'AgentGate' },
-  { id: 'futureframe', lens: 'AI legibility', finding: 'The AI gives an answer, but not the why', build: 'Futureframe' },
-  { id: 'robot', lens: 'Momentum', finding: 'You can’t see what the system is doing', build: 'Readbot' },
-  { id: 'whenthen', lens: 'Clarity', finding: 'A big idea that takes too long to get', build: 'WhenThen' },
+  { id: 'agentgate', lens: 'Trust', finding: 'Show when an AI action is authorized', build: 'AgentGate' },
+  { id: 'futureframe', lens: 'AI legibility', finding: 'Help people evaluate an AI answer', build: 'Futureframe' },
+  { id: 'robot', lens: 'Momentum', finding: 'Make progress visible as the system works', build: 'Readbot' },
+  { id: 'whenthen', lens: 'Clarity', finding: 'Explain a technical offer in one screen', build: 'WhenThen' },
 ];
 
 const jumpTo = (id: string) => {
@@ -170,12 +166,64 @@ const robotLive = ref(false);
 let io: IntersectionObserver | null = null;
 const root = ref<HTMLElement | null>(null);
 
+let entranceMotion: gsap.MatchMedia | undefined;
+
+function sequenceFeatured(container: HTMLElement) {
+  entranceMotion = gsap.matchMedia();
+  entranceMotion.add('(prefers-reduced-motion: no-preference)', () => {
+    const targets = [...container.querySelectorAll<HTMLElement>('.ex-card--featured, .ex-more')];
+    const inView = new Set<Element>();
+    let next = 0;
+    const advance = () => {
+      const element = targets[next];
+      const tween = entrances[next];
+      if (!element || !tween || !tween.paused()) return;
+      if (element.getBoundingClientRect().bottom <= 0) {
+        tween.progress(1);
+      } else if (inView.has(element)) {
+        tween.play();
+      }
+    };
+    const entrances = targets.map((element) => gsap.from(element, {
+      paused: true,
+      opacity: 0,
+      x: element.matches('button') ? -16 : -36,
+      duration: element.matches('button') ? 0.5 : 0.8,
+      ease: 'power2.out',
+      onComplete: () => {
+        next++;
+        advance();
+      },
+    }));
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) inView.add(entry.target);
+        else inView.delete(entry.target);
+      }
+      advance();
+    }, { threshold: 0.08 });
+    targets.forEach((target) => observer.observe(target));
+
+    // Keyboard navigation can move to a link before its entrance has played.
+    const showFocused = (event: FocusEvent) => {
+      const index = targets.findIndex((target) => target.contains(event.target as Node));
+      while (next <= index) entrances[next]!.progress(1);
+    };
+    container.addEventListener('focusin', showFocused);
+    return () => {
+      observer.disconnect();
+      container.removeEventListener('focusin', showFocused);
+    };
+  });
+}
+
 onMounted(() => {
   const cards = root.value?.querySelectorAll<HTMLElement>('[data-card]') ?? [];
   if (!('IntersectionObserver' in window)) {
     items.forEach((i) => (resolved[i.id] = true));
     return;
   }
+  if (props.preview && root.value) sequenceFeatured(root.value);
   io = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
@@ -189,6 +237,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  entranceMotion?.revert();
   io?.disconnect();
   Object.values(timers).forEach((t) => window.clearTimeout(t));
 });
@@ -198,26 +247,22 @@ onBeforeUnmount(() => {
   <section
     ref="root"
     class="examples-section full-width column"
-    :class="isResponsive ? 'responsive-view q-pa-xs' : 'desktop-view q-pa-md'"
+    :id="preview ? 'featured-work' : undefined"
+    :class="preview ? 'examples-preview' : isResponsive ? 'responsive-view q-pa-xs' : 'desktop-view q-pa-md'"
   >
     <div class="ex-sheet">
       <header class="ex-intro">
-        <p class="kicker q-mt-none q-mb-sm">Examples</p>
-        <h1 class="q-mt-none q-mb-md">Find the problem. Plan the fix. Build it.</h1>
+        <h2 class="q-mt-none q-mb-sm">See the product changes in action</h2>
         <p class="lead q-ma-none">
-          Each build below answers a problem founders bring to me: agents nobody can trust, AI that
-          gives answers with no why, big ideas that take too long to get. All of them are live.
-          Click through any one; it’s the level of finish your fix gets.
-        </p>
-        <p class="quality q-mt-md q-mb-none">
-          <span class="quality__mark" aria-hidden="true">&#10003;</span>
-          Clients consistently point out the quality and polish of the finished work.
+          {{ preview
+            ? 'Two live demos show how buyers can grasp a technical offer and how teams can follow an AI decision.'
+            : 'Explore live demonstrations of clearer technical offers, more usable AI, and motion that guides attention.' }}
         </p>
       </header>
 
       <!-- Bridge: the kind of finding → the build that fixes it -->
-      <div class="bridge">
-        <p class="bridge__label q-ma-none">From problem to fix</p>
+      <div v-if="!preview" class="bridge">
+        <p class="bridge__label q-ma-none">Find an example by opportunity</p>
         <button
           v-for="b in bridge"
           :key="b.id"
@@ -232,8 +277,7 @@ onBeforeUnmount(() => {
         </button>
         <!-- Finding → direction → build: the middle step lives in the Pattern Index. -->
         <p class="bridge__between q-ma-none">
-          Between the finding and the build, there’s usually a direction to explore.
-          <PatternIndexLink path="/problems" text="See the problems I solve" />
+          <PatternIndexLink path="/problems" text="Explore related patterns in the Pattern Index" />
         </p>
       </div>
 
@@ -264,8 +308,9 @@ onBeforeUnmount(() => {
                 <span class="ex-kind">{{ it.kind }}</span>
                 <span v-for="t in it.tags" :key="t" class="ex-tag">{{ t }}</span>
               </div>
-              <h2 class="q-my-none">{{ it.title }}</h2>
+              <h3 class="q-my-none">{{ it.title }}</h3>
               <p class="ex-what q-ma-none">{{ it.what }}</p>
+              <p v-if="!preview" class="ex-why q-ma-none">{{ it.why }}</p>
               <a class="ex-link" :href="it.url" target="_blank" rel="noopener noreferrer">
                 Open live <q-icon :name="mdiOpenInNew" size="16px" />
               </a>
@@ -275,7 +320,7 @@ onBeforeUnmount(() => {
       </template>
 
       <!-- The rest -->
-      <div class="ex-grid">
+      <div v-if="!preview" class="ex-grid">
         <article
           v-for="it in rest"
           :key="it.id"
@@ -324,8 +369,9 @@ onBeforeUnmount(() => {
               <span class="ex-kind">{{ it.kind }}</span>
               <span v-for="t in it.tags" :key="t" class="ex-tag">{{ t }}</span>
             </div>
-            <h2 class="q-my-none">{{ it.title }}</h2>
+            <h3 class="q-my-none">{{ it.title }}</h3>
             <p class="ex-what q-ma-none">{{ it.what }}</p>
+            <p class="ex-why q-ma-none">{{ it.why }}</p>
             <a class="ex-link" :href="it.url" target="_blank" rel="noopener noreferrer">
               Open live <q-icon :name="mdiOpenInNew" size="16px" />
             </a>
@@ -333,8 +379,11 @@ onBeforeUnmount(() => {
         </article>
       </div>
 
-      <div class="ex-close">
-        <p class="q-ma-none"><b>See your problem here?</b> Book a free 20-minute call. We’ll work out whether it needs a closer look or is ready to build.</p>
+      <button v-if="preview" type="button" class="ex-more" @click="emit('show-all')">
+        Browse all demos <span aria-hidden="true">&rarr;</span>
+      </button>
+      <div v-else class="ex-close">
+        <p class="q-ma-none"><b>Have a product change in mind?</b> Book a free 20-minute call. We’ll talk through what it could achieve and what it would take to build.</p>
         <q-btn class="ex-cta btn-primary" color="accent" size="lg" no-caps unelevated @click="openTeardownBooking()">
           <span class="text-body-2">Book a free 20-minute call</span>
         </q-btn>
@@ -344,6 +393,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped lang="scss">
+@use '../css/tokens' as tokens;
 $ink: #0b1f2e;
 $muted: rgba(11, 31, 46, 0.66);
 $blue: #1260f0;
@@ -373,7 +423,7 @@ $line: rgba(18, 96, 240, 0.18);
 .ex-intro {
   margin-bottom: 0.25rem;
 
-  h1 {
+  h2 {
     color: $ink;
     font-size: clamp(1.75rem, 2.4vw, 2.4rem);
     font-weight: 400;
@@ -391,30 +441,6 @@ $line: rgba(18, 96, 240, 0.18);
 }
 
 /* ---------- Cards ---------- */
-
-.quality {
-  display: inline-flex;
-  gap: 0.5rem;
-  align-items: center;
-  padding: 0.45rem 0.85rem;
-  border: 1px solid $line;
-  border-radius: 999px;
-  background: #fff;
-  color: $ink;
-  font-size: 0.86rem;
-  font-weight: 600;
-}
-
-.quality__mark {
-  display: grid;
-  place-items: center;
-  width: 1.2rem;
-  height: 1.2rem;
-  border-radius: 50%;
-  background: $blue;
-  color: #fff;
-  font-size: 0.7rem;
-}
 
 .bridge {
   display: grid;
@@ -539,7 +565,7 @@ $line: rgba(18, 96, 240, 0.18);
     gap: 0.55rem;
   }
 
-  h2 {
+  h3 {
     font-size: 1.6rem;
   }
 }
@@ -673,7 +699,7 @@ $line: rgba(18, 96, 240, 0.18);
   gap: 0.5rem;
   padding: 1rem 1.1rem 1.1rem;
 
-  h2 {
+  h3 {
     color: $ink;
     font-size: 1.2rem;
     font-weight: 700;
@@ -796,6 +822,59 @@ $line: rgba(18, 96, 240, 0.18);
 }
 
 /* ---------- Layout variants ---------- */
+
+.examples-preview {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.75rem, 5vh, 3.5rem) 1rem;
+  scroll-margin-top: 4.5rem;
+  background: #fff;
+  font-family: tokens.$primary-font;
+
+  .ex-sheet {
+    max-width: 1240px;
+    margin-inline: auto;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .ex-meta {
+    display: none;
+  }
+
+  @media (min-width: tokens.$breakpoint-sm) {
+    .ex-sheet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ex-intro,
+    .ex-more {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: tokens.$breakpoint-lg) {
+    padding-left: calc(2vw + 14.5rem);
+    padding-right: calc(2vw + 11.5rem);
+  }
+}
+
+.ex-more {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $navy;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
 
 .desktop-view .ex-sheet {
   max-width: 960px;

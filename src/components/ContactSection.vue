@@ -11,7 +11,6 @@ import {
 } from '@quasar/extras/mdi-v7';
 import { useViewport } from 'src/shared/utils/viewWidth';
 import { TEARDOWN_BOOKING_URL } from 'src/shared/constants/booking';
-import PatternIndexLink from './PatternIndexLink.vue';
 import ClientResultsStrip from './ClientResultsStrip.vue';
 import SampleSnapshotPreview from './SampleSnapshotPreview.vue';
 import { SAMPLE_SNAPSHOT_URL } from 'src/shared/constants/sampleSnapshot';
@@ -128,7 +127,7 @@ const sendEmail = async () => {
   >
     <div class="contact-sheet">
       <header class="contact-intro">
-        <p class="kicker q-mt-none q-mb-sm">Your product works. People just don’t get it fast enough.</p>
+        <p class="kicker q-mt-none q-mb-sm">Make the next product improvement count.</p>
         <h1 class="q-mt-none q-mb-md">Start with a free 20-minute call.</h1>
         <p class="lead q-ma-none">
           Tell me what worries you most about your product. I’ll share one or two ideas on the spot.
@@ -155,17 +154,13 @@ const sendEmail = async () => {
           <ul class="takeaway__list q-ma-none">
             <li><b>2–3 highest-leverage issues</b> in the part that worries you most</li>
             <li><b>One annotated screenshot</b> showing where the friction appears</li>
-            <li>
-              <b>1–3 pattern directions</b> from my Pattern Index, a library of interaction
-              patterns (a direction, not a finished design)
-            </li>
+            <li><b>What I'd change first</b>, and why</li>
             <li><b>The next decision</b> that matters most</li>
           </ul>
           <p class="takeaway__own q-ma-none">Yours to keep, whether or not we work together.</p>
           <a class="takeaway__sample" :href="SAMPLE_SNAPSHOT_URL" target="_blank" rel="noopener"
             >See a sample Snapshot (made-up company) &rarr;</a
           >
-          <PatternIndexLink class="takeaway__link" text="Browse the Pattern Index" />
         </div>
         <!-- The sample Snapshot (a made-up company): opens the full PDF. -->
         <div class="takeaway__thumb">
@@ -414,9 +409,6 @@ $line: rgba(18, 96, 240, 0.18);
   font-weight: 700;
 }
 
-.takeaway__link {
-  margin-top: 0.15rem;
-}
 
 /* Book */
 .book {

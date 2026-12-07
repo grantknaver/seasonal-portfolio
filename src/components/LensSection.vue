@@ -36,7 +36,7 @@ const chapters = [
   {
     id: 'lens-lenses',
     title: 'The four lenses I look through',
-    sub: 'How I evaluate a surface. Each lens catches a different way people get stuck.',
+    sub: 'How I evaluate a surface to support buying decisions, adoption, and everyday use.',
   },
   {
     id: 'lens-diagnostic',
@@ -106,7 +106,7 @@ const lens = ref<LensDetails[]>([
     ],
     outcome:
       'Less friction between “I’m interested” and “I’m in,” which is where most conversions are won or lost.',
-    note: 'It’s also how I make the other three stick: the right motion and pacing help clarity land, build confidence step by step, and make AI state visible.',
+    note: 'I also use momentum when I build. I sequence information so buyers can follow the offer, put evidence where a decision happens, and show progress while an AI task runs.',
   },
   {
     name: Lens.AILegibility,
@@ -123,7 +123,7 @@ const lens = ref<LensDetails[]>([
       'How easily users can correct, steer, or undo the AI',
     ],
     outcome:
-      'People rely on the AI feature instead of working around it, so an impressive demo becomes something customers use and pay for.',
+      'People can check the AI’s output and decide when to rely on it, making the feature more useful in everyday work.',
   },
 ]);
 
@@ -188,11 +188,11 @@ onBeforeUnmount(() => io?.disconnect());
       <header class="lens-intro">
         <p class="kicker q-mt-none q-mb-sm">Lens</p>
         <h1 class="q-mt-none q-mb-md">
-          Complex products don’t lose people all at once. They lose them at specific moments.
+          Four lenses for improving how people buy and use your product.
         </h1>
         <p class="lead q-ma-none">
-          I look for where the experience is unclear, where trust needs support, where momentum
-          slows down, and where AI needs to feel more legible, grounded, and useful.
+          Clarity helps buyers understand the value. Trust gives them evidence to act on. Momentum
+          helps users reach the next step. AI legibility makes intelligent features easier to check and use.
         </p>
       </header>
 
@@ -360,7 +360,7 @@ onBeforeUnmount(() => io?.disconnect());
             </div>
           </div>
           <div class="lens-outcome">
-            <span class="col-label">What fixing it changes</span>
+            <span class="col-label">What this can improve</span>
             <p class="q-ma-none">{{ active.outcome }}</p>
           </div>
           <p v-if="active.note" class="lens-note q-ma-none">
@@ -404,7 +404,7 @@ onBeforeUnmount(() => io?.disconnect());
 
       <div class="lens-close">
         <p class="q-ma-none">
-          <b>Priority clear? I build the fix.</b> Not sure yet? A Diagnostic finds it first. Either
+          <b>Priority clear? We can scope the work.</b> Not sure yet? A Diagnostic finds it first. Either
           way, it starts with a free 20-minute call.
         </p>
         <div class="lens-close__btns">

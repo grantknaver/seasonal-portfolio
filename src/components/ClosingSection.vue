@@ -18,28 +18,28 @@ type Mode = 'unclear' | 'clear';
 type NodeState = 'on' | 'maybe' | 'skip' | 'off';
 
 const modes: { key: Mode; label: string }[] = [
-  { key: 'unclear', label: 'It’s not clear what’s wrong' },
-  { key: 'clear', label: 'We know what needs fixing' },
+  { key: 'unclear', label: 'We need a clearer direction' },
+  { key: 'clear', label: 'We know what we want to change' },
 ];
 
 /* What a Decision Snapshot is, start to finish. */
 /* What's in the Snapshot, spelled out. */
 const gets = [
-  '2–3 highest-leverage issues',
+  '2–3 priorities worth acting on',
   'One annotated screenshot',
   '1–3 pattern directions',
   'The next decision',
 ];
 
 const steps = [
-  'Book a free 20-minute call. No prep.',
-  'Tell me what worries you most. I’ll share one or two ideas on the spot.',
+  'Book a free 20-minute Alignment Call. No prep.',
+  'Tell me what you want your product to do better. I’ll share one or two ideas on the spot.',
 ];
 
 const nodes = [
   { key: 'teardown', title: 'Decision Snapshot', meta: 'Free' },
   { key: 'diag', title: 'Diagnostic', meta: 'If it’s unclear' },
-  { key: 'build', title: 'Build the fix', meta: 'If it’s clear' },
+  { key: 'build', title: 'Implementation', meta: 'After Scope Review' },
 ] as const;
 
 /* What each answer lights up, and what it means in plain words. */
@@ -47,12 +47,12 @@ const routes: Record<Mode, { states: [NodeState, NodeState, NodeState]; caption:
   unclear: {
     states: ['on', 'on', 'maybe'],
     caption:
-      'The Diagnostic pins down what’s wrong and what to change first. It can stand on its own, or I carry it into the build.',
+      'A Diagnostic identifies what to change first. You can use the findings on their own or move into a Scope Review before implementation.',
   },
   clear: {
     states: ['on', 'skip', 'on'],
     caption:
-      'No Diagnostic needed. I build the fix: UI and interaction work, frontend, motion, workflow, and trust and AI-legibility improvements.',
+      'Go straight to a Scope Review. During implementation, I look for what makes the workflow hard to follow, where users hesitate, and which AI decisions need explaining. I use those findings to design and build the changes we agree on.',
   },
 };
 
@@ -341,7 +341,7 @@ onBeforeUnmount(() => {
       <div class="closing__copy">
         <p class="closing__eyebrow q-ma-none">How it works</p>
         <h2 id="closing-title" class="closing__title q-ma-none">
-          Get the first version right, then keep improving it.
+          Find the next change worth making.
         </h2>
         <ol class="closing__steps q-ma-none">
           <li v-for="st in steps" :key="st">{{ st }}</li>
@@ -369,8 +369,7 @@ onBeforeUnmount(() => {
           </button>
         </div>
         <p class="closing__meta q-ma-none">
-          Free · 20 minutes · no prep. Launching a new version soon? That’s the best time: the first
-          screen is cheapest to fix before people see it.
+          You’ll leave with useful direction you can act on without committing to an implementation.
         </p>
       </div>
 
@@ -385,7 +384,7 @@ onBeforeUnmount(() => {
         </div>
         <p class="closing__after q-ma-none">After your Decision Snapshot</p>
         <h3 id="closing-q" class="closing__q q-ma-none">
-          If the problem is unclear, we diagnose it. If it’s already clear, we build the fix.
+          Is the next change clear, or does it need a closer look?
         </h3>
         <div class="modes" role="radiogroup" aria-labelledby="closing-q">
           <button

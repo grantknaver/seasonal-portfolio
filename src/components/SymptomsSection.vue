@@ -1,49 +1,56 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue';
 import { openTeardownBooking } from 'src/shared/constants/booking';
 
-/* Sound familiar? Founders rarely say "our product is unclear". They describe what it costs
-   them. Each card pairs their words with what I do about it and what changes. Wording comes
-   from real prospect calls and threads, kept anonymous. */
-type Symptom = { said: string; line: string; fix: string; result: string };
+type Symptom = { topic: string; said: string; line: string; fix: string; result: string };
 
 const symptoms: Symptom[] = [
   {
+    topic: 'Sales conversations',
     said: '“I have to explain it every time.”',
     line: 'Every demo starts from zero, and even investors don’t quite get it.',
     fix: 'Rebuild the hero and first screens so the product explains itself, often with one visual or motion sequence showing it working.',
-    result: 'Shorter calls. Buyers arrive already getting it.',
+    result: 'Give sales calls a head start because buyers already understand the offer.',
   },
   {
+    topic: 'Buyer fit',
     said: '“Buyers don’t see their problem in it.”',
     line: 'The page describes the solution before visitors recognize their own situation.',
     fix: 'Lead with their situation (industry, risk, workflow) before your solution.',
-    result: 'Visitors recognize themselves in the first 10 seconds.',
+    result: 'Help more of the right buyers recognize a fit and inquire.',
   },
   {
+    topic: 'Onboarding',
     said: '“People sign up and don’t use it.”',
-    line: 'Plenty of signups, very few first results. The first step is a cliff.',
+    line: 'Signups are already coming in. The opportunity is to help more of those people become active customers.',
     fix: 'Redesign the first minutes after signup so people reach one real result fast.',
-    result: 'More signups become active users.',
+    result: 'More users reach a meaningful first result in their first session.',
   },
   {
+    topic: 'Feature discovery',
     said: '“Our best feature is hidden.”',
     line: 'Until someone stumbles on it, they don’t know what makes you different.',
     fix: 'Bring it to the surface, in the hero and at the moment of use.',
-    result: 'People find what makes you different on their own.',
+    result: 'More users discover what makes the product worth coming back to.',
   },
   {
+    topic: 'Trust in AI',
     said: '“People don’t trust the AI yet.”',
-    line: 'Not because the model is bad, but because nobody can see what it’s doing well enough to rely on it.',
+    line: 'When people can’t check the output or see where they have control, they may avoid using the feature.',
     fix: 'Show what the AI did, why, and where a person stays in control, on a page or inside a chat.',
-    result: 'Cautious buyers say yes sooner.',
+    result: 'Help users make informed decisions and finish more AI-assisted tasks.',
   },
   {
-    said: '“First impressions decide it.”',
-    line: 'Investors, buyers, and partners judge you well before they read a line of copy.',
-    fix: 'Art direction and motion for the first screen investors and buyers see.',
-    result: 'You look as credible as the product is.',
+    topic: 'Workflow automation',
+    said: 'We could take this work off our customers’ plates.',
+    line: 'Customers already use the product to get the job done. Some steps still take time and attention every week.',
+    result: 'Give customers a faster way to finish the work they already do.',
+    fix: 'Identify a repeatable step and add automation or AI with review where it matters.',
   },
 ];
+
+const selectedIndex = ref(0);
+const selected = computed(() => symptoms[selectedIndex.value]!);
 </script>
 
 <template>
@@ -51,31 +58,44 @@ const symptoms: Symptom[] = [
     <span class="symptoms__grid" aria-hidden="true"></span>
     <div class="symptoms__inner">
       <header class="symptoms__head">
-        <p class="symptoms__eyebrow q-ma-none">Sound familiar?</p>
         <h2 id="symptoms-title" class="symptoms__title q-ma-none">
           Founders rarely tell me their product is unclear. They tell me what it’s costing them.
         </h2>
       </header>
 
-      <ul class="symptoms__list q-ma-none">
-        <li v-for="s in symptoms" :key="s.said" class="card">
-          <h3 class="card__said q-ma-none">{{ s.said }}</h3>
-          <p class="card__line q-ma-none">{{ s.line }}</p>
+      <div class="situation-picker">
+        <label for="founder-situation">Choose a situation</label>
+        <select id="founder-situation" v-model="selectedIndex">
+          <option v-for="(s, index) in symptoms" :key="s.topic" :value="index">
+            {{ s.topic }}
+          </option>
+        </select>
+        <div class="situation-controls">
+          <button type="button" aria-label="Previous situation" @click="selectedIndex = (selectedIndex + symptoms.length - 1) % symptoms.length">&larr;</button>
+          <span aria-live="polite">{{ selectedIndex + 1 }} of {{ symptoms.length }}</span>
+          <button type="button" aria-label="Next situation" @click="selectedIndex = (selectedIndex + 1) % symptoms.length">&rarr;</button>
+        </div>
+      </div>
+
+      <div aria-live="polite" aria-atomic="true">
+        <article :key="selected.topic" class="card">
+          <h3 class="card__said q-ma-none">{{ selected.said }}</h3>
+          <p class="card__line q-ma-none">{{ selected.line }}</p>
           <dl class="card__fix q-ma-none">
             <div>
-              <dt>What I do</dt>
-              <dd>{{ s.fix }}</dd>
+              <dt>What to aim for</dt>
+              <dd>{{ selected.result }}</dd>
             </div>
             <div>
-              <dt>What changes</dt>
-              <dd>{{ s.result }}</dd>
+              <dt>How I can help</dt>
+              <dd>{{ selected.fix }}</dd>
             </div>
           </dl>
-        </li>
-      </ul>
+        </article>
+      </div>
 
       <p class="symptoms__next q-ma-none">
-        Recognize one of these?
+        Have an opportunity in mind?
         <button type="button" class="symptoms__cta" @click="openTeardownBooking()">
           Book a free 20-minute call <span aria-hidden="true">&rarr;</span>
         </button>
@@ -97,7 +117,7 @@ $line: rgba(18, 96, 240, 0.16);
   position: relative;
   z-index: 1;
   overflow: hidden;
-  padding: clamp(4rem, 10vh, 6rem) 1rem;
+  padding: clamp(2rem, 6vh, 4rem) 1rem;
   background: linear-gradient(180deg, #fff 0%, #f2f6fe 100%);
   color: $ink;
   font-family: tokens.$primary-font;
@@ -133,14 +153,6 @@ $line: rgba(18, 96, 240, 0.16);
   gap: 0.75rem;
 }
 
-.symptoms__eyebrow {
-  color: $blue;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 .symptoms__title {
   max-width: 28ch;
   font-size: clamp(1.6rem, 2.2vw, 2.2rem);
@@ -150,24 +162,40 @@ $line: rgba(18, 96, 240, 0.16);
   text-wrap: balance;
 }
 
-.symptoms__list {
-  display: grid;
-  gap: 1rem;
-  padding: 0;
-  list-style: none;
+.situation-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-weight: 600;
 
-  @media (min-width: tokens.$breakpoint-sm) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  select, button {
+    min-height: 44px;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid rgba(18, 96, 240, 0.35);
+    border-radius: 0.5rem;
+    background: #fff;
+    color: $ink;
+    font: inherit;
+    cursor: pointer;
   }
+}
 
-  @media (min-width: tokens.$breakpoint-md) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+.situation-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-variant-numeric: tabular-nums;
+
+  button {
+    min-width: 44px;
+    color: $blue;
   }
 }
 
 .card {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  max-width: 44rem;
   gap: 0.6rem;
   padding: 1.35rem 1.35rem 1.25rem;
   border: 1px solid $line;
@@ -175,11 +203,6 @@ $line: rgba(18, 96, 240, 0.16);
   background: rgba(255, 255, 255, 0.85);
   box-shadow: 0 1px 2px rgba(11, 31, 46, 0.04);
 
-  /* Line up the quote, the line under it and the fix across each row of cards. */
-  @supports (grid-template-rows: subgrid) {
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-  }
 }
 
 .card__said {
@@ -187,6 +210,17 @@ $line: rgba(18, 96, 240, 0.16);
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.25;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .card {
+    animation: situation-enter 450ms ease-out both;
+  }
+
+  @keyframes situation-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
 }
 
 .card__line {

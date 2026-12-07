@@ -25,8 +25,8 @@ const questions: { q: string; a: string }[] = [
     a: 'Whoever decides. If a co-founder signs off, bring them; it saves a second round.',
   },
   {
-    q: 'Does this work for AI and agent products?',
-    a: 'Yes. Much of my work is making what the AI did, why, and where a person stays in control easy to follow, on a page or inside a chat.',
+    q: 'Can you improve existing AI or add a new capability?',
+    a: 'Yes. I can make existing AI easier to understand and control, or evaluate and integrate a new capability where it would save time or improve the product.',
   },
 ];
 </script>
@@ -47,7 +47,7 @@ const questions: { q: string; a: string }[] = [
       </div>
 
       <div class="faq__close">
-        <p class="faq__close-title q-ma-none">Find out where people are getting stuck.</p>
+        <p class="faq__close-title q-ma-none">Talk through what your product could do better.</p>
         <button type="button" class="faq__book" @click="openTeardownBooking()">
           Book a free 20-minute call <span aria-hidden="true">&rarr;</span>
         </button>

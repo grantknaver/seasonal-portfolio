@@ -8,7 +8,7 @@ withDefaults(defineProps<{ compact?: boolean }>(), { compact: false });
   <div class="paths" :class="{ 'paths--compact': compact }">
     <div class="paths__start">
       <span class="node node--start">
-        <b>Free 20-minute call</b>
+        <b>Free 20-minute Alignment Call</b>
         <small>No prep · a Decision Snapshot if it’s worth going further</small>
       </span>
       <i class="stem" aria-hidden="true"></i>
@@ -17,34 +17,33 @@ withDefaults(defineProps<{ compact?: boolean }>(), { compact: false });
 
     <div class="paths__branches">
       <div class="branch">
-        <span class="answer">You know what’s wrong</span>
+        <span class="answer">You know what you want to change</span>
         <i class="stem" aria-hidden="true"></i>
         <span class="node node--build">
-          <b>Fix it</b>
-          <small>Clear scope and price, then I build it</small>
+          <b>Implementation</b>
+          <small>Scope Review, then I build it</small>
         </span>
       </div>
 
       <div class="branch">
-        <span class="answer">Something’s off, but you don’t know why</span>
+        <span class="answer">You need a clearer direction</span>
         <i class="stem" aria-hidden="true"></i>
         <span class="node node--diag">
-          <b>Diagnose it</b>
-          <small>Find out what to fix before you build</small>
+          <b>Diagnostic</b>
+          <small>Identify the changes worth making</small>
         </span>
         <i class="stem" aria-hidden="true"></i>
         <span class="answer answer--soft">Want me to build it?</span>
         <i class="stem" aria-hidden="true"></i>
         <span class="node node--build">
-          <b>Fix it</b>
-          <small>Starting with what matters most</small>
+          <b>Implementation</b>
+          <small>Scope Review, then I build it</small>
         </span>
       </div>
     </div>
 
     <p class="paths__note q-ma-none">
-      You never have to buy a Diagnostic. It’s for when something feels off but you’re not sure
-      why, so you don’t pay to build the wrong thing.
+      A Diagnostic is optional. It helps you decide where to invest when the next step is uncertain.
     </p>
   </div>
 </template>

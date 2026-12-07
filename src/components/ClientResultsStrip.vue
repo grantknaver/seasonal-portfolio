@@ -3,12 +3,12 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { CLIENT_RESULTS, CLIENT_RESULTS_NOTE } from '../shared/constants/clientResults';
 
 /* A compact row of client-reported results.
-   "band" sits on the main page (Loom section); "compact" sits by the booking button.
+   The band sits on the homepage and the compact variant sits by the booking button.
    With animate, the row plays once it's on screen: each result slides in from the right, one
    after another, then the disclaimer. Without it (Contact), everything is simply visible. */
 const props = withDefaults(
   defineProps<{ variant?: 'band' | 'compact'; title?: string; animate?: boolean }>(),
-  { variant: 'band', title: 'What clients reported after fixing it', animate: false },
+  { variant: 'band', title: 'What clients reported', animate: false },
 );
 const emit = defineEmits<{ shown: [] }>();
 
@@ -49,9 +49,9 @@ onBeforeUnmount(() => io?.disconnect());
     <p class="results__title q-ma-none">{{ title }}</p>
     <ul class="results__list q-ma-none">
       <li v-for="(r, i) in CLIENT_RESULTS" :key="r.label" :style="{ '--i': i }">
-        <span class="results__lens">{{ r.label }}</span>
         <b class="results__stat">{{ r.stat }}</b>
         <span class="results__what">{{ r.short }}</span>
+        <span v-if="variant === 'band'" class="results__context">{{ r.context }}</span>
       </li>
     </ul>
     <p class="results__note q-ma-none">{{ CLIENT_RESULTS_NOTE }}</p>
@@ -96,14 +96,6 @@ $line: rgba(18, 96, 240, 0.16);
   }
 }
 
-.results__lens {
-  color: $muted;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .results__stat {
   font-size: clamp(1.4rem, 1.9vw, 1.75rem);
   font-weight: 600;
@@ -113,9 +105,16 @@ $line: rgba(18, 96, 240, 0.16);
 }
 
 .results__what {
-  color: $muted;
-  font-size: 0.86rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: $ink;
   line-height: 1.3;
+}
+
+.results__context {
+  color: $muted;
+  font-size: 0.78rem;
+  line-height: 1.4;
 }
 
 .results__note {

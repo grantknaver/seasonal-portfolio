@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { INTRO_LOOM_ASPECT, INTRO_VIDEO_SRC } from '../shared/constants/loom';
-import ClientResultsStrip from './ClientResultsStrip.vue';
 import { openTeardownBooking } from '../shared/constants/booking';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -12,8 +11,6 @@ gsap.registerPlugin(ScrollTrigger);
 /* The glue between the hero ("what I do") and the trust section ("why people hesitate"):
    the business cost of friction, in Grant's own voice. */
 const hasVideo = !!INTRO_VIDEO_SRC;
-/* The next-step line follows the results' reveal. */
-const resultsIn = ref(false);
 
 /* Self-hosted video behind a branded cover: only the first frame's details load, nothing plays until someone clicks,
    and that one click starts it with sound. */
@@ -79,9 +76,6 @@ const buildScrub = (root: HTMLElement) => {
   const lead = q('.loom-intro__lead');
   const costs = q('.loom-intro__costs');
   const media = q('.loom-intro__media');
-  const rTitle = q('.results__title');
-  const rItems = qa('.results__list li');
-  const rNote = q('.results__note');
   const next = q('.loom-intro__next');
 
   /* refreshPriority -1: measured after the hero's pin above it (the trust section's triggers
@@ -128,17 +122,7 @@ const buildScrub = (root: HTMLElement) => {
       { autoAlpha: 1, y: 0, scale: 1, duration: 0.55 },
       0.2,
     );
-  if (rTitle)
-    hold.fromTo(rTitle, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 0.62);
-  if (rItems.length)
-    hold.fromTo(
-      rItems,
-      { autoAlpha: 0, x: 28 },
-      { autoAlpha: 1, x: 0, duration: 0.3, stagger: 0.12 },
-      0.7,
-    );
-  if (rNote) hold.fromTo(rNote, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25 }, 1.16);
-  if (next) hold.fromTo(next, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 1.3);
+  if (next) hold.fromTo(next, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 0.65);
   hold.to({}, { duration: 0.35 }); // rest on the finished state
 
   /* 3. Background: the grid drifts and the network draws in, across the rise and the hold. */
@@ -384,16 +368,8 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <!-- The payoff: what clients reported once that friction was fixed. -->
-    <ClientResultsStrip
-      class="loom-intro__results"
-      :animate="!scrubMode"
-      @shown="resultsIn = true"
-    />
-
-    <!-- A next step for anyone convinced by the results. -->
-    <p class="loom-intro__next q-ma-none" :class="{ 'is-in': resultsIn || scrubMode }">
-      Want to see where your product is losing people?
+    <p class="loom-intro__next q-ma-none" :class="{ 'is-in': isIn }">
+      Want to talk through what could work better?
       <button type="button" class="loom-intro__cta" @click="openTeardownBooking()">
         Book a free 20-minute call <span aria-hidden="true">&rarr;</span>
       </button>
@@ -476,16 +452,6 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
-.loom-intro__results {
-  width: 100%;
-  max-width: 1180px;
-  margin: clamp(1.25rem, 3.5vh, 2.25rem) auto 0;
-
-  @media (min-width: tokens.$breakpoint-lg) {
-    max-width: var(--content-w);
-  }
-}
-
 .loom-intro__next {
   width: 100%;
   max-width: 1180px;
@@ -536,7 +502,7 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
   gap: 0.75rem;
 }
 
-/* Size the player from the screen height so copy, video and results always fit inside the
+/* Size the player from the screen height so copy and video always fit inside the
    one-screen section with breathing room. */
 .loom-intro__media {
   @media (min-width: tokens.$breakpoint-md) {
@@ -872,7 +838,6 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .loom-intro__inner,
-.loom-intro__results,
 .loom-intro__next {
   position: relative;
   z-index: 1;
@@ -907,8 +872,8 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
   opacity: 0;
   transform: translateY(6px);
   transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.2s,
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.2s;
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
 }
 
 .loom-intro__next.is-in {

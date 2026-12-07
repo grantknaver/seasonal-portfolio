@@ -22,6 +22,9 @@ import ClarityBackground from 'src/components/ClarityBackground.vue';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import gsap from 'gsap';
 import ScrollCue from '../components/ScrollCue.vue';
+import BusinessOutcomes from '../components/BusinessOutcomes.vue';
+import AiCapabilities from '../components/AiCapabilities.vue';
+import ExamplesSection from '../components/ExamplesSection.vue';
 import LoomIntro from '../components/LoomIntro.vue';
 import ClosingSection from '../components/ClosingSection.vue';
 import SymptomsSection from '../components/SymptomsSection.vue';
@@ -29,7 +32,6 @@ import CommonQuestions from '../components/CommonQuestions.vue';
 import { INTRO_LOOM_URL } from '../shared/constants/loom';
 import { openTeardownBooking } from 'src/shared/constants/booking';
 import { CLIENT_RESULTS } from 'src/shared/constants/clientResults';
-import { SAMPLE_SNAPSHOT_URL } from 'src/shared/constants/sampleSnapshot';
 
 gsap.registerPlugin(ScrollTrigger);
 /* No auto-refresh on window 'load'. On a cold (uncached) visit 'load' fires
@@ -640,8 +642,7 @@ const buildScene = () => {
          fights the tiles' own hover transform. */
       const rail = railRef.value;
       const tiles = rail ? [...rail.querySelectorAll<HTMLElement>('.simon-quadrant')] : [];
-      const afterHero =
-        document.querySelector<HTMLElement>('.loom-intro') ?? trustSectionRef.value ?? null;
+      const afterHero = document.getElementById('business-outcomes');
       if (rail && tiles.length && afterHero) {
         measureRail();
         const OFF = '-180px 0px';
@@ -1142,6 +1143,7 @@ const openTopic = (name: TopicName) => {
 const toContact = () => openTopic(TopicName.Contact);
 
 const toExamples = () => openTopic(TopicName.Examples);
+const toLenses = () => openTopic(TopicName.Lens);
 </script>
 
 <template>
@@ -1167,17 +1169,17 @@ const toExamples = () => openTopic(TopicName.Examples);
 
           <div class="hero-copy column justify-center q-pa-lg">
             <p class="text-caption kicker q-mt-none q-mb-sm">
-              150 product reviews for technical founders
+              150+ product reviews for technical founders
             </p>
 
             <h1 class="headline text-h1 q-mt-none q-mb-md">
-              YOUR PRODUCT WORKS. PEOPLE JUST DON’T GET IT FAST ENOUGH.
+              Good products still lose buyers to confusion and doubt.
             </h1>
 
             <div class="subheadline q-mt-md">
               <p class="q-ma-none">
-                I find where visitors get confused, stall, or stop trusting it, and
-                <b class="fix-it">fix it</b>.
+                I find where buyers get confused, stop trusting your product or the AI behind it,
+                or lose the thread, then build the fix myself or hand your team a clear plan.
               </p>
             </div>
 
@@ -1192,28 +1194,14 @@ const toExamples = () => openTopic(TopicName.Examples);
               >
                 <span class="text-body-2">Book a free 20-minute call</span>
               </q-btn>
-              <!-- Secondary: for people who want to see what they'd get before booking. -->
-              <a
-                class="cta cta--message"
-                :href="SAMPLE_SNAPSHOT_URL"
-                target="_blank"
-                rel="noopener"
-                aria-label="See a sample Decision Snapshot (PDF, made-up company)"
-              >
-                See a sample Snapshot &rarr;
-              </a>
+              <p class="hero-call-note q-ma-none">
+                Free, no prep. You'll leave with one or two ideas either way.
+              </p>
+              <a class="cta cta--message" href="#featured-work">See the work &rarr;</a>
             </div>
           </div>
         </div>
 
-        <p class="proofs-caption q-mb-none">
-          <!-- What the free call actually gives you, right under the button that books it. -->
-          <span class="gets-row">
-            <b>Free, no prep.</b>
-            <span>You’ll leave with one or two ideas either way.</span>
-          </span>
-          <button type="button" class="see-work" @click="toExamples()">See the work &rarr;</button>
-        </p>
         <q-list v-if="isTabletView" class="tablet-expandable-menu full-width font-primary">
           <q-item
             v-for="topic in mobileTopics"
@@ -1311,13 +1299,12 @@ const toExamples = () => openTopic(TopicName.Examples);
         </q-item>
       </q-list>
     </div>
-    <!-- Glue between "what I do" and "why people hesitate": the cost of friction, in my voice. -->
-    <!-- Soft edge: the hero's fixed artwork dissolves into the Loom section's colour instead of
-         being cut off where the section slides up over it. -->
     <div class="hero-fade" aria-hidden="true"></div>
-    <LoomIntro v-if="showLoomIntro" />
-    <!-- Sound familiar? The problems founders describe, in their words, with the fix for each. -->
+    <BusinessOutcomes />
+    <ExamplesSection preview @show-all="toExamples()" />
     <SymptomsSection />
+    <AiCapabilities />
+    <LoomIntro v-if="showLoomIntro" />
     <div class="section-transition"></div>
     <section ref="trustSectionRef" class="trust-section">
       <!-- Exhale cloud: very light glow that blooms from behind the photo on each out-breath. -->
@@ -1384,8 +1371,8 @@ const toExamples = () => openTopic(TopicName.Examples);
             <span>{{ trustProof.short }} after {{ trustProofWhy }}</span>
             <em>Client-reported</em>
           </p>
-          <button type="button" class="trust-link" @click="openTeardownBooking()">
-            See where your product makes people guess &rarr;
+          <button type="button" class="trust-link" @click="toLenses()">
+            Explore the four lenses &rarr;
           </button>
         </div>
       </div>
@@ -1508,6 +1495,13 @@ const toExamples = () => openTopic(TopicName.Examples);
   @media (max-width: calc(#{tokens.$breakpoint-lg} - 0.02px)) {
     text-align: center;
   }
+}
+
+.hero-call-note {
+  color: var(--q-primary);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin-top: 0.35rem;
 }
 
 .gets-row {
@@ -1658,13 +1652,15 @@ const toExamples = () => openTopic(TopicName.Examples);
     min-height: 0;
     margin-bottom: 0;
     padding-block: 2.5rem 1.25rem;
+    padding-inline: 0;
     background-color: transparent;
   }
 
   /* Tablets: like phones, no dark panel around everything; only the hero card is dark, and the
      checklist and section rows sit on the pale page. */
   @media #{tokens.$tablet-only} {
-    max-width: 640px;
+    width: min(100%, 46rem);
+    max-width: none;
     min-height: 0;
     justify-content: flex-start;
     padding: 1.5rem;
@@ -1672,7 +1668,8 @@ const toExamples = () => openTopic(TopicName.Examples);
   }
 
   @media (min-width: tokens.$breakpoint-lg) {
-    max-width: 760px;
+    width: min(100%, 60rem);
+    max-width: 60rem;
     min-height: 0;
     margin-top: 3rem;
     margin-bottom: 0;
@@ -1695,6 +1692,7 @@ const toExamples = () => openTopic(TopicName.Examples);
     /* ---------- Drawer open ---------- */
 
     &.is-collapsed {
+      width: auto;
       max-width: max-content;
       padding: 1rem;
 
@@ -1738,6 +1736,7 @@ const toExamples = () => openTopic(TopicName.Examples);
           }
 
           /* Keep the collapsed hero compact: just the menu and the booking button. */
+          .hero-call-note,
           .cta--message {
             display: none;
           }
@@ -1799,6 +1798,7 @@ const toExamples = () => openTopic(TopicName.Examples);
 
       @media (min-width: tokens.$breakpoint-lg) {
         flex: 0 1 auto;
+        max-width: none;
         padding: 1.5rem;
       }
 
@@ -1813,24 +1813,15 @@ const toExamples = () => openTopic(TopicName.Examples);
       }
 
       h1 {
-        max-width: 26rem;
-        margin-inline: auto;
-        margin-bottom: clamp(0.5rem, 1.6vh, 1rem);
+        max-width: none;
+        margin-inline: 0;
+        margin-bottom: 0;
         color: tokens.$text;
         line-height: 1.16;
         letter-spacing: -0.025em;
         font-weight: 400;
         text-wrap: balance;
 
-        @media (min-width: tokens.$breakpoint-lg) {
-          margin-bottom: 1rem;
-        }
-      }
-
-      /* Intentional break: the promise lands on its own line. */
-      .fix-it {
-        font-weight: 900;
-        text-decoration: underline;
       }
 
       .subheadline {
