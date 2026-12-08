@@ -6,9 +6,9 @@ import { useViewport } from 'src/shared/utils/viewWidth';
 import { SAMPLE_SNAPSHOT_URL } from 'src/shared/constants/sampleSnapshot';
 import { openTeardownBooking } from '../shared/constants/booking';
 
-/* The close of the page. Left: what the free Decision Snapshot is, in four steps, and the one
-   button to get it. Right: what can happen after it (diagnose or build), as a small interactive
-   route. */
+/* The close of the page. Left: how it works, from the free Alignment Call, and the one button to
+   book it. Right: what can happen after the call (diagnose or go straight to the build), as a small
+   interactive route. The Decision Snapshot is no longer a step; it's an optional proof via the sample link. */
 const emit = defineEmits<{ message: [] }>();
 
 gsap.registerPlugin(ScrollTrigger);
@@ -22,22 +22,13 @@ const modes: { key: Mode; label: string }[] = [
   { key: 'clear', label: 'We know what we want to change' },
 ];
 
-/* What a Decision Snapshot is, start to finish. */
-/* What's in the Snapshot, spelled out. */
-const gets = [
-  '2–3 priorities worth acting on',
-  'One annotated screenshot',
-  '1–3 pattern directions',
-  'The next decision',
-];
-
 const steps = [
   'Book a free 20-minute Alignment Call. No prep.',
   'Tell me what you want your product to do better. I’ll share one or two ideas on the spot.',
 ];
 
 const nodes = [
-  { key: 'teardown', title: 'Decision Snapshot', meta: 'Free' },
+  { key: 'teardown', title: 'Alignment Call', meta: 'Free' },
   { key: 'diag', title: 'Diagnostic', meta: 'If it’s unclear' },
   { key: 'build', title: 'Implementation', meta: 'After Scope Review' },
 ] as const;
@@ -47,12 +38,12 @@ const routes: Record<Mode, { states: [NodeState, NodeState, NodeState]; caption:
   unclear: {
     states: ['on', 'on', 'maybe'],
     caption:
-      'A Diagnostic identifies what to change first. You can use the findings on their own or move into a Scope Review before implementation.',
+      'A Diagnostic finds what to change first. Use the findings on their own, or we scope the build together.',
   },
   clear: {
     states: ['on', 'skip', 'on'],
     caption:
-      'Go straight to a Scope Review. During implementation, I look for what makes the workflow hard to follow, where users hesitate, and which AI decisions need explaining. I use those findings to design and build the changes we agree on.',
+      'Go straight to a Scope Review. Diagnosis is built into the build: I find where users hesitate and what needs explaining, then make the changes we agree on.',
   },
 };
 
@@ -346,17 +337,9 @@ onBeforeUnmount(() => {
         <ol class="closing__steps q-ma-none">
           <li v-for="st in steps" :key="st">{{ st }}</li>
           <li class="closing__steps-last">
-            If it’s worth going further, I put together a Decision Snapshot on exactly that:
-            <ul class="gets q-ma-none">
-              <li v-for="g in gets" :key="g">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" /></svg>
-                <span
-                  ><b>{{ g }}</b></span
-                >
-              </li>
-            </ul>
+            If you know what to change, we scope the build. If not, a Diagnostic finds it first.
             <a class="closing__sample" :href="SAMPLE_SNAPSHOT_URL" target="_blank" rel="noopener"
-              >See a sample first <span aria-hidden="true">&rarr;</span></a
+              >Want to see how I think first? See a sample <span aria-hidden="true">&rarr;</span></a
             >
           </li>
         </ol>
@@ -382,7 +365,7 @@ onBeforeUnmount(() => {
             <path class="try-note__head" pathLength="1" d="M4 32 L12 42 L20 33" />
           </svg>
         </div>
-        <p class="closing__after q-ma-none">After your Decision Snapshot</p>
+        <p class="closing__after q-ma-none">After your Alignment Call</p>
         <h3 id="closing-q" class="closing__q q-ma-none">
           Is the next change clear, or does it need a closer look?
         </h3>
@@ -459,6 +442,7 @@ $bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 .closing {
   position: relative;
   z-index: 1;
+  width: 100%; /* full-width band; the content inside keeps its own width */
   overflow: hidden;
   padding: clamp(4rem, 10vh, 6rem) 1rem;
   background: linear-gradient(180deg, #f2f6fe 0%, #e6eefc 100%);
@@ -534,7 +518,12 @@ $bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   max-width: 1180px;
   margin-inline: auto;
 
-  @media (min-width: tokens.$breakpoint-md) {
+  /* Tablets and split-screen windows: same width as the hero card. */
+  @media (min-width: tokens.$breakpoint-sm) and (max-width: tokens.$breakpoint-lg - 0.02px) {
+    max-width: 736px;
+  }
+
+  @media (min-width: tokens.$breakpoint-lg) {
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   }
 
@@ -561,6 +550,12 @@ $bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 
 .closing__title {
   max-width: 20ch;
+
+  /* Tablet: one column, so the copy can use the full width. */
+  @media (min-width: tokens.$breakpoint-sm) and (max-width: tokens.$breakpoint-lg - 0.02px) {
+    max-width: 28ch;
+  }
+
   font-size: clamp(1.7rem, 2.25vw, 2.2rem);
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -573,6 +568,11 @@ $bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   gap: 0.4rem;
   max-width: 46ch;
   padding: 0;
+
+  @media (min-width: tokens.$breakpoint-sm) and (max-width: tokens.$breakpoint-lg - 0.02px) {
+    max-width: none;
+  }
+
   list-style: none;
   counter-reset: step;
 

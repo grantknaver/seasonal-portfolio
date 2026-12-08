@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { mdiOpenInNew, mdiPlayCircleOutline } from '@quasar/extras/mdi-v7';
 import { useViewport } from '../shared/utils/viewWidth';
 import { type PictureData } from '../shared/types/pictureData';
@@ -16,8 +17,9 @@ import seasonalB from 'src/assets/examples/seasonal-b.jpg?w=720;1200&format=avif
 import whenthenA from 'src/assets/examples/whenthen-a.jpg?w=720;1200&format=avif;webp;jpg&as=picture';
 import whenthenB from 'src/assets/examples/whenthen-b.jpg?w=720;1200&format=avif;webp;jpg&as=picture';
 import robotA from 'src/assets/examples/robot-a.jpg?w=720;1200&format=avif;webp;jpg&as=picture';
-import PatternIndexLink from './PatternIndexLink.vue';
 import { openTeardownBooking } from 'src/shared/constants/booking';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const props = defineProps<{ preview?: boolean }>();
 const emit = defineEmits<{ 'show-all': [] }>();
@@ -172,48 +174,20 @@ function sequenceFeatured(container: HTMLElement) {
   entranceMotion = gsap.matchMedia();
   entranceMotion.add('(prefers-reduced-motion: no-preference)', () => {
     const targets = [...container.querySelectorAll<HTMLElement>('.ex-card--featured, .ex-more')];
-    const inView = new Set<Element>();
-    let next = 0;
-    const advance = () => {
-      const element = targets[next];
-      const tween = entrances[next];
-      if (!element || !tween || !tween.paused()) return;
-      if (element.getBoundingClientRect().bottom <= 0) {
-        tween.progress(1);
-      } else if (inView.has(element)) {
-        tween.play();
-      }
-    };
-    const entrances = targets.map((element) => gsap.from(element, {
-      paused: true,
-      opacity: 0,
-      x: element.matches('button') ? -16 : -36,
-      duration: element.matches('button') ? 0.5 : 0.8,
-      ease: 'power2.out',
-      onComplete: () => {
-        next++;
-        advance();
-      },
-    }));
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) inView.add(entry.target);
-        else inView.delete(entry.target);
-      }
-      advance();
-    }, { threshold: 0.08 });
-    targets.forEach((target) => observer.observe(target));
-
-    // Keyboard navigation can move to a link before its entrance has played.
-    const showFocused = (event: FocusEvent) => {
-      const index = targets.findIndex((target) => target.contains(event.target as Node));
-      while (next <= index) entrances[next]!.progress(1);
-    };
-    container.addEventListener('focusin', showFocused);
-    return () => {
-      observer.disconnect();
-      container.removeEventListener('focusin', showFocused);
-    };
+    targets.forEach((element, index) => {
+      gsap.from(element, {
+        opacity: 0.35,
+        x: element.matches('button') ? -10 : -20,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: element,
+          start: 'top ' + (97 - index * 5) + '%',
+          end: 'top ' + (79 - index * 5) + '%',
+          scrub: true,
+          refreshPriority: -1,
+        },
+      });
+    });
   });
 }
 
@@ -275,10 +249,6 @@ onBeforeUnmount(() => {
           <span class="bridge__arrow" aria-hidden="true">&rarr;</span>
           <span class="bridge__build">{{ b.build }}</span>
         </button>
-        <!-- Finding → direction → build: the middle step lives in the Pattern Index. -->
-        <p class="bridge__between q-ma-none">
-          <PatternIndexLink path="/problems" text="Explore related patterns in the Pattern Index" />
-        </p>
       </div>
 
       <!-- Featured -->
@@ -824,6 +794,11 @@ $line: rgba(18, 96, 240, 0.18);
 /* ---------- Layout variants ---------- */
 
 .examples-preview {
+  :focus-within.ex-card, .ex-more:focus-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   position: relative;
   z-index: 1;
   padding: clamp(1.75rem, 5vh, 3.5rem) 1rem;
@@ -837,6 +812,11 @@ $line: rgba(18, 96, 240, 0.18);
     padding: 0;
     background: transparent;
     box-shadow: none;
+
+    /* Tablets and split-screen windows: same reading width as the other sections. */
+    @media (min-width: tokens.$breakpoint-sm) and (max-width: tokens.$breakpoint-lg - 0.02px) {
+      max-width: 736px; /* the hero card's width on tablets */
+    }
   }
 
   .ex-meta {

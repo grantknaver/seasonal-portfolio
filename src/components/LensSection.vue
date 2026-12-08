@@ -11,8 +11,6 @@ import { openTeardownBooking } from 'src/shared/constants/booking';
 import ProcessPaths from './ProcessPaths.vue';
 import TeardownExample from './TeardownExample.vue';
 import SampleDiagnostic from './SampleDiagnostic.vue';
-import PatternIndexLink from './PatternIndexLink.vue';
-import { PATTERN_INDEX_LENS } from '../shared/constants/patternIndex';
 
 const mainStore = useMainStore();
 const { lgBreakpoint, width } = useViewport();
@@ -31,7 +29,7 @@ const chapters = [
   {
     id: 'lens-teardown',
     title: 'What a Decision Snapshot looks like',
-    sub: 'If it’s worth going further after the call, this is what you get: a focused review of exactly what worries you.',
+    sub: 'Optional, if you want to see how I think first: a short, focused review of your product.',
   },
   {
     id: 'lens-lenses',
@@ -256,12 +254,6 @@ onBeforeUnmount(() => io?.disconnect());
             <span class="lesson__note">Ships Thursday</span>
           </div>
         </div>
-        <PatternIndexLink
-          class="lesson__more"
-          tone="dark"
-          kicker="Pattern Index"
-          text="More ways to show instead of tell"
-        />
       </aside>
         </div>
       </q-expansion-item>
@@ -366,14 +358,6 @@ onBeforeUnmount(() => io?.disconnect());
           <p v-if="active.note" class="lens-note q-ma-none">
             <b>Also a tool</b>{{ active.note }}
           </p>
-          <!-- Going deeper: the chosen lens opens onto its page in the Pattern Index. -->
-          <div class="lens-deeper">
-            <PatternIndexLink
-              kicker="Pattern Index"
-              :path="PATTERN_INDEX_LENS[active.name].path"
-              :text="PATTERN_INDEX_LENS[active.name].text"
-            />
-          </div>
         </article>
       </Transition>
 

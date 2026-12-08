@@ -10,8 +10,8 @@ import SampleSnapshotPreview from './SampleSnapshotPreview.vue';
 <template>
   <div class="teardown">
     <p class="how q-ma-none">
-      After a free 20-minute call, if it’s worth going further, I review exactly what worries you
-      and walk you through what I find. The written Snapshot is yours to keep. Here’s one:
+      Want to see how I think before committing? I can put together a short Decision Snapshot on
+      your product: what I’d change first, and why. Here’s one:
     </p>
     <SampleSnapshotPreview />
   </div>

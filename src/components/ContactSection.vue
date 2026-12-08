@@ -131,7 +131,7 @@ const sendEmail = async () => {
         <h1 class="q-mt-none q-mb-md">Start with a free 20-minute call.</h1>
         <p class="lead q-ma-none">
           Tell me what worries you most about your product. I’ll share one or two ideas on the spot.
-          If it’s worth going further, I put together a Decision Snapshot on exactly that.
+          If you know what to change, we scope the build. If not, a Diagnostic finds it first.
         </p>
       </header>
 
@@ -150,14 +150,12 @@ const sendEmail = async () => {
       <!-- What every attendee leaves with. -->
       <div class="takeaway">
         <div class="takeaway__copy">
-          <p class="takeaway__title q-ma-none">If we go further: a Snapshot your team can use</p>
+          <p class="takeaway__title q-ma-none">After the call</p>
           <ul class="takeaway__list q-ma-none">
-            <li><b>2–3 highest-leverage issues</b> in the part that worries you most</li>
-            <li><b>One annotated screenshot</b> showing where the friction appears</li>
-            <li><b>What I'd change first</b>, and why</li>
-            <li><b>The next decision</b> that matters most</li>
+            <li><b>Know what to change?</b> We scope the build in a Scope Review.</li>
+            <li><b>Not sure yet?</b> A Diagnostic finds what to change first.</li>
+            <li><b>Want proof first?</b> I can put together a short Decision Snapshot on your product.</li>
           </ul>
-          <p class="takeaway__own q-ma-none">Yours to keep, whether or not we work together.</p>
           <a class="takeaway__sample" :href="SAMPLE_SNAPSHOT_URL" target="_blank" rel="noopener"
             >See a sample Snapshot (made-up company) &rarr;</a
           >

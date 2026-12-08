@@ -27,7 +27,7 @@ withDefaults(defineProps<{ compact?: boolean }>(), { compact: false });
     <span v-if="!compact" class="sample__copy">
       <b>A sample Decision Snapshot, for a fictional product</b>
       <span
-        >Surface reviewed, three findings with annotated evidence, pattern directions, and the one
+        >Surface reviewed, three findings with annotated evidence, what I’d change first, and the one
         decision.</span
       >
       <span class="sample__link"

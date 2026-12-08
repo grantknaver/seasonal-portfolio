@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import { useMainStore } from '../stores/main';
 import { TopicName } from '../shared/constants/topicName';
-import PatternIndexLink from './PatternIndexLink.vue';
 
 /* A short version of the sample Diagnostic PDF (AegisFlow): the quick read, the top problems,
    and what to fix first. The full 8-page version is linked below.
@@ -126,11 +125,6 @@ const firstSteps = [
         A made-up product, in the same format I use for real Diagnostics: what to build, in what
         order. The build is a separate step, by your team or by me.
       </p>
-      <PatternIndexLink
-        kicker="Pattern Index"
-        path="/lenses/ai-legibility"
-        text="Explore directions like this one"
-      />
       <a class="pdf-link" :href="PDF" target="_blank" rel="noopener">
         See the full sample Diagnostic (PDF, 8 pages) &rarr;
       </a>

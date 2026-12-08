@@ -31,7 +31,6 @@ import SymptomsSection from '../components/SymptomsSection.vue';
 import CommonQuestions from '../components/CommonQuestions.vue';
 import { INTRO_LOOM_URL } from '../shared/constants/loom';
 import { openTeardownBooking } from 'src/shared/constants/booking';
-import { CLIENT_RESULTS } from 'src/shared/constants/clientResults';
 
 gsap.registerPlugin(ScrollTrigger);
 /* No auto-refresh on window 'load'. On a cold (uncached) visit 'load' fires
@@ -149,8 +148,6 @@ const signalHeroCopyIn = () => {
 };
 const trustCueRef = ref<HTMLElement | null>(null);
 /* Proof under "It's established.": the client-reported trust result. */
-const trustProof = CLIENT_RESULTS.find((r) => r.label === 'Trust') ?? CLIENT_RESULTS[0]!;
-const trustProofWhy = trustProof.text.split(' after ')[1]?.replace(/\.$/, '') ?? '';
 /* ---------- The breath ----------
    First message ("people hesitate"): breath held. The photo sits a touch close and still.
    Second message ("trust is established"): the photo eases back and starts to breathe, drifting
@@ -1300,9 +1297,10 @@ const toLenses = () => openTopic(TopicName.Lens);
       </q-list>
     </div>
     <div class="hero-fade" aria-hidden="true"></div>
+    <!-- Their problem first, in founders' words; then what changes, proof and the work. -->
+    <SymptomsSection />
     <BusinessOutcomes />
     <ExamplesSection preview @show-all="toExamples()" />
-    <SymptomsSection />
     <AiCapabilities />
     <LoomIntro v-if="showLoomIntro" />
     <div class="section-transition"></div>
@@ -1365,11 +1363,6 @@ const toLenses = () => openTopic(TopicName.Lens);
           <p class="trust-support">
             Say clearly who you are and what you do. Then show it. When what you say and what the
             product does line up, there’s nothing left to guess and nothing in the way.
-          </p>
-          <p class="trust-proof">
-            <b>{{ trustProof.stat }}</b>
-            <span>{{ trustProof.short }} after {{ trustProofWhy }}</span>
-            <em>Client-reported</em>
           </p>
           <button type="button" class="trust-link" @click="toLenses()">
             Explore the four lenses &rarr;
@@ -2599,19 +2592,30 @@ $trust-radius: clamp(1.75rem, 2.6vw, 3rem); /* soft, organic corners on the phot
 
   @media #{tokens.$tablet-only} {
     --ph: 44svh;
+    /* Side margin that keeps the photo the same width as the hero card (736px), never less than 3rem. */
+    --tm: max(3rem, calc((100vw - 736px) / 2));
 
     .trust-cloud,
     .trust-box {
-      margin-inline: 3rem;
+      margin-inline: var(--tm);
     }
 
     .trust-box::before {
-      right: -3rem;
-      left: -3rem;
+      right: calc(-1 * var(--tm));
+      left: calc(-1 * var(--tm));
     }
 
     .trust-text {
-      padding: 0 4rem;
+      padding: 0 calc(var(--tm) + 1rem);
+    }
+
+    /* Let the copy use the column width instead of the narrow desktop measure. */
+    .trust-copy .trust-title {
+      max-width: 24ch;
+    }
+
+    .trust-copy .trust-support {
+      max-width: 62ch;
     }
   }
 }

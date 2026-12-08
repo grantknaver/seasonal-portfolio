@@ -70,6 +70,7 @@ $line: rgba(18, 96, 240, 0.16);
 .faq {
   position: relative;
   z-index: 1;
+  width: 100%; /* full-width band; the content inside keeps its own width */
   padding: clamp(3.5rem, 9vh, 5.5rem) 1rem;
   border-top: 1px solid $line;
   background: #fff;
@@ -89,7 +90,12 @@ $line: rgba(18, 96, 240, 0.16);
   max-width: 1240px;
   margin-inline: auto;
 
-  @media (min-width: tokens.$breakpoint-md) {
+  /* Tablets and split-screen windows: keep the reading width in line with the hero card. */
+  @media (min-width: tokens.$breakpoint-sm) and (max-width: tokens.$breakpoint-lg - 0.02px) {
+    max-width: 736px; /* the hero card's width on tablets */
+  }
+
+  @media (min-width: tokens.$breakpoint-lg) {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     grid-template-rows: auto 1fr;
     align-items: start;
@@ -120,7 +126,7 @@ $line: rgba(18, 96, 240, 0.16);
   display: grid;
   border-top: 1px solid $line;
 
-  @media (min-width: tokens.$breakpoint-md) {
+  @media (min-width: tokens.$breakpoint-lg) {
     grid-column: 2;
     grid-row: 1 / span 2;
   }
@@ -170,7 +176,7 @@ $line: rgba(18, 96, 240, 0.16);
   gap: 0.7rem;
   justify-items: start;
 
-  @media (min-width: tokens.$breakpoint-md) {
+  @media (min-width: tokens.$breakpoint-lg) {
     grid-column: 1;
     grid-row: 2;
   }

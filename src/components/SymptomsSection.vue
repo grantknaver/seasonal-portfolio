@@ -146,6 +146,11 @@ $line: rgba(18, 96, 240, 0.16);
   width: 100%;
   max-width: 1240px;
   margin-inline: auto;
+
+  /* Tablets and split-screen windows: keep the reading width in line with the hero card. */
+  @media (min-width: tokens.$breakpoint-sm) and (max-width: tokens.$breakpoint-lg - 0.02px) {
+    max-width: 736px; /* the hero card's width on tablets */
+  }
 }
 
 .symptoms__head {

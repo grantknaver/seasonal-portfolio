@@ -34,16 +34,12 @@ const fits = [
 
 const steps = [
   {
-    label: 'Free 20-minute call',
-    text: 'Tell me what worries you most. I’ll share one or two ideas on the spot. No prep.',
-  },
-  {
-    label: 'Decision Snapshot, if it’s worth going further',
-    text: 'A focused review of exactly that: the key issues, annotated screenshots, and the next decision to make.',
+    label: 'Free 20-minute Alignment Call',
+    text: 'Tell me what you want your product to do better. I’ll share one or two ideas on the spot. No prep.',
   },
   {
     label: 'Diagnostic, only if needed',
-    text: 'Not sure what’s wrong? We find out. Already know? Skip straight to the fix.',
+    text: 'Not sure what to change? We find out. Already know? Skip straight to the Scope Review.',
   },
   {
     label: 'Implementation',

@@ -440,7 +440,12 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
   max-width: 1180px;
   margin-inline: auto;
 
-  @media (min-width: tokens.$breakpoint-md) {
+  /* Tablets and split-screen windows: same width as the hero card, stacked. */
+  @media (min-width: tokens.$breakpoint-sm) and (max-width: tokens.$breakpoint-lg - 0.02px) {
+    max-width: 736px;
+  }
+
+  @media (min-width: tokens.$breakpoint-lg) {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   }
 
@@ -459,6 +464,12 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
   color: $muted;
   font-size: 0.95rem;
   line-height: 1.4;
+
+  /* Tablets and split-screen windows: centred under the content. */
+  @media (min-width: tokens.$breakpoint-sm) and (max-width: tokens.$breakpoint-lg - 0.02px) {
+    max-width: 736px;
+    text-align: center;
+  }
 
   @media (min-width: tokens.$breakpoint-lg) {
     max-width: var(--content-w);
