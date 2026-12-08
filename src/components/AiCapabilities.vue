@@ -759,7 +759,7 @@ $m-line: rgba(11, 31, 46, 0.12);
 .reveal-ready .ai-capabilities__columns > div > h3,
 .reveal-ready .ai-capabilities__columns > div > p {
   clip-path: inset(0 0 100% 0);
-  transform: translateY(14px);
+  transform: translateY(calc(var(--rdir, 1) * 14px));
   transition:
     clip-path 0.7s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
@@ -774,7 +774,7 @@ $m-line: rgba(11, 31, 46, 0.12);
 /* Testimonial entrance: the card settles in, then the quote mark and the logo pop. */
 .reveal-ready .ai-feedback {
   opacity: 0;
-  transform: translateY(28px) scale(0.97);
+  transform: translateY(calc(var(--rdir, 1) * 28px)) scale(0.97);
   transition:
     opacity 0.6s ease,
     transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
@@ -810,7 +810,7 @@ $m-line: rgba(11, 31, 46, 0.12);
 /* The picker arrives as one panel; the mock-up inside then plays its scene. */
 .reveal-ready .integrations {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(calc(var(--rdir, 1) * 24px));
   transition:
     opacity 0.6s ease,
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);

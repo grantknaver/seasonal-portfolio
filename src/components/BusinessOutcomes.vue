@@ -239,7 +239,7 @@ h2 {
     width: 2px;
     background: #1260f0;
     transform: scaleY(0);
-    transform-origin: top;
+    transform-origin: var(--rorigin, top);
     transition:
       transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--ri, 0) * 0.14s),
       background 0.8s ease calc(var(--ri, 0) * 0.14s + 0.6s);
@@ -279,7 +279,7 @@ h2 {
 /* Testimonial entrance: the card settles in, then the quote mark and the logo pop. */
 .reveal-ready .review {
   opacity: 0;
-  transform: translateY(28px) scale(0.97);
+  transform: translateY(calc(var(--rdir, 1) * 28px)) scale(0.97);
   transition:
     opacity 0.6s ease,
     transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
