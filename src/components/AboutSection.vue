@@ -35,7 +35,7 @@ const fits = [
 const steps = [
   {
     label: 'Free 20-minute Alignment Call',
-    text: 'Tell me what you want your product to do better. I’ll share one or two ideas on the spot. No prep.',
+    text: 'Tell me what you want your product to do better. I’ll listen, ask questions and learn how it works. No prep.',
   },
   {
     label: 'Diagnostic, only if needed',
@@ -43,7 +43,7 @@ const steps = [
   },
   {
     label: 'Implementation',
-    text: 'I build the fix: UI and interaction work, motion, frontend, workflow improvements, trust and control states, AI legibility. Scope, timeline, and price agreed before we start.',
+    text: 'I design and build the changes: copy, visuals, motion and the product itself, plus proven AI tools where they save real time. Scope, timeline and price agreed before we start.',
   },
 ];
 

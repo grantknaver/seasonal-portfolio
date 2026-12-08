@@ -9,7 +9,7 @@ withDefaults(defineProps<{ compact?: boolean }>(), { compact: false });
     <div class="paths__start">
       <span class="node node--start">
         <b>Free 20-minute Alignment Call</b>
-        <small>No prep · one or two ideas on the spot</small>
+        <small>No prep · we talk through your goals</small>
       </span>
       <i class="stem" aria-hidden="true"></i>
       <span class="question">Do you know what needs to change?</span>

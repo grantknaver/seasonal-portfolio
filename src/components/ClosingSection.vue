@@ -24,7 +24,7 @@ const modes: { key: Mode; label: string }[] = [
 
 const steps = [
   'Book a free 20-minute Alignment Call. No prep.',
-  'Tell me what you want your product to do better. I’ll share one or two ideas on the spot.',
+  'Tell me what you want your product to do better. I’ll listen, ask questions and learn how it works.',
 ];
 
 const nodes = [

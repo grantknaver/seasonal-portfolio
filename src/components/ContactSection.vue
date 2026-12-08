@@ -130,8 +130,7 @@ const sendEmail = async () => {
         <p class="kicker q-mt-none q-mb-sm">Make the next product improvement count.</p>
         <h1 class="q-mt-none q-mb-md">Start with a free 20-minute call.</h1>
         <p class="lead q-ma-none">
-          Tell me what worries you most about your product. I’ll share one or two ideas on the spot.
-          If you know what to change, we scope the build. If not, a Diagnostic finds it first.
+          Tell me what you want your product to do better. I’ll listen, ask questions and learn how it works.
         </p>
       </header>
 

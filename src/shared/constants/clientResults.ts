@@ -4,28 +4,28 @@ export type ClientResult = { label: string; stat: string; short: string; context
 
 export const CLIENT_RESULTS: ClientResult[] = [
   {
-    label: 'Clarity',
+    label: 'Buyers get it',
     stat: '+14%',
     short: 'primary CTA clicks',
     context: 'Clearer main message and next step',
     text: 'more primary CTA clicks after the main message and next step became easier to understand.',
   },
   {
-    label: 'Trust',
+    label: 'Proof that lands',
     stat: '+11%',
     short: 'qualified inquiries',
     context: 'Proof placed closer to the buying decision',
     text: 'more qualified inquiries after proof, claims, and credibility cues moved closer to the decision point.',
   },
   {
-    label: 'Momentum',
+    label: 'Smoother path',
     stat: '−16%',
     short: 'drop-off',
     context: 'A smoother path from first impression to action',
     text: 'drop-off after the path from first impression to next action became smoother.',
   },
   {
-    label: 'AI legibility',
+    label: 'AI people use',
     stat: '+18%',
     short: 'AI-assisted task completion',
     context: 'Clearer outputs, sources, and next steps',

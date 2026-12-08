@@ -1191,9 +1191,6 @@ const toLenses = () => openTopic(TopicName.Lens);
               >
                 <span class="text-body-2">Book a free 20-minute call</span>
               </q-btn>
-              <p class="hero-call-note q-ma-none">
-                Free, no prep. You'll leave with one or two ideas either way.
-              </p>
               <a class="cta cta--message" href="#featured-work">See the work &rarr;</a>
             </div>
           </div>

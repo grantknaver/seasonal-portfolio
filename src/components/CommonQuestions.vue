@@ -13,20 +13,12 @@ const questions: { q: string; a: string }[] = [
     a: 'Good. I set the direction and the visuals, then build it with them or hand it over ready to ship.',
   },
   {
-    q: 'We’re about to launch a new version.',
-    a: 'Then now is the right time. It’s cheaper to fix the first screen before people see it than after.',
-  },
-  {
     q: 'How do I know it’ll be built right?',
     a: 'I build it myself, or review it with your developer after it ships.',
   },
   {
-    q: 'Who should join the call?',
-    a: 'Whoever decides. If a co-founder signs off, bring them; it saves a second round.',
-  },
-  {
     q: 'Can you improve existing AI or add a new capability?',
-    a: 'Yes. I can make existing AI easier to understand and control, or evaluate and integrate a new capability where it would save time or improve the product.',
+    a: 'Both. I make existing AI easier to understand and control, or add a proven tool where it saves real time.',
   },
 ];
 </script>
@@ -51,9 +43,6 @@ const questions: { q: string; a: string }[] = [
         <button type="button" class="faq__book" @click="openTeardownBooking()">
           Book a free 20-minute call <span aria-hidden="true">&rarr;</span>
         </button>
-        <p class="faq__meta q-ma-none">
-          Free, no prep. You’ll leave with one or two ideas either way.
-        </p>
       </div>
     </div>
   </section>
