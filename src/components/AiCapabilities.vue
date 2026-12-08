@@ -6,13 +6,13 @@ const root = ref<HTMLElement | null>(null);
 /* The column text wipes up into view, Stone's card settles in, then the integrations picker
    arrives and its mock-up plays (and replays on every tab). */
 useReveal(root, ['.ai-capabilities__columns > div > h3, .ai-capabilities__columns > div > p', '.ai-feedback', '.integrations']);
-type Integration = { key: string; title: string; value: string };
+type Integration = { key: string; title: string; value: string; tools: string[] };
 const integrations: Integration[] = [
-  { key: 'docs', title: 'Document processing', value: 'Pull key fields out of incoming documents. People check them before anything is saved.' },
-  { key: 'search', title: 'Search and retrieval', value: 'Answers from your own documents, with the source one click away.' },
-  { key: 'reports', title: 'Reporting and content', value: 'Draft recurring reports from approved data, so your team reviews instead of writes.' },
-  { key: 'onboarding', title: 'Onboarding and guidance', value: 'Guide each new user to a first real result, based on what they came to do.' },
-  { key: 'automation', title: 'Analysis and automation', value: 'Summarize what matters and hand routine steps to connected tools, with approval where it counts.' },
+  { key: 'docs', title: 'Document processing', value: 'Pull key fields out of incoming documents. People check them before anything is saved.', tools: ['Claude or OpenAI', 'Google Document AI'] },
+  { key: 'search', title: 'Search and retrieval', value: 'Answers from your own documents, with the source one click away.', tools: ['OpenAI embeddings', 'Supabase pgvector', 'Pinecone'] },
+  { key: 'reports', title: 'Reporting and content', value: 'Draft recurring reports from approved data, so your team reviews instead of writes.', tools: ['Claude or OpenAI', 'n8n'] },
+  { key: 'onboarding', title: 'Onboarding and guidance', value: 'Guide each new user to a first real result, based on what they came to do.', tools: ['Claude or OpenAI', 'PostHog'] },
+  { key: 'automation', title: 'Analysis and automation', value: 'Summarize what matters and hand routine steps to connected tools, with approval where it counts.', tools: ['n8n', 'Zapier', 'Make'] },
 ];
 const activeKey = ref('docs');
 const active = computed(() => integrations.find((i) => i.key === activeKey.value)!);
@@ -134,6 +134,10 @@ const clarixoLogoOk = ref(true);
               <div class="integrations__copy">
                 <h4 class="q-ma-none">{{ active.title }}</h4>
                 <p class="q-ma-none">{{ active.value }}</p>
+                <p class="tools-label q-ma-none">Typical tools</p>
+                <ul class="tools q-ma-none">
+                  <li v-for="t in active.tools" :key="t">{{ t }}</li>
+                </ul>
               </div>
             </div>
           </Transition>
@@ -427,6 +431,36 @@ p {
   .swap-enter-active,
   .swap-leave-active {
     transition: none;
+  }
+}
+
+/* Typical tools for the selected integration: quiet chips, not logos, so they read as tools
+   I'd use rather than partnerships. */
+.integrations__copy .tools-label {
+  margin-top: 0.9rem;
+  color: rgba(11, 31, 46, 0.5);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid rgba(18, 96, 240, 0.18);
+    border-radius: 999px;
+    background: #f5f8ff;
+    color: #0a3487;
+    font-size: 0.76rem;
+    font-weight: 600;
   }
 }
 
@@ -953,6 +987,20 @@ $m-line: rgba(11, 31, 46, 0.12);
     animation:
       m-pop 0.45s $b both 0.6s,
       m-glow 1.2s ease 1.2s;
+  }
+}
+/* The tool chips sequence in after the scene starts; each tab switch replays them. */
+.reveal-ready .integrations.is-in .tools-label {
+  animation: m-rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both 0.45s;
+}
+
+.reveal-ready .integrations.is-in .tools li {
+  animation: m-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+  @for $i from 1 through 4 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{0.5 + $i * 0.12}s;
+    }
   }
 }
 </style>
