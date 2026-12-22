@@ -3,12 +3,11 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useViewport } from 'src/shared/utils/viewWidth';
-import { SAMPLE_SNAPSHOT_URL } from 'src/shared/constants/sampleSnapshot';
 import { openTeardownBooking } from '../shared/constants/booking';
 
 /* The close of the page. Left: how it works, from the free Alignment Call, and the one button to
    book it. Right: what can happen after the call (diagnose or go straight to the build), as a small
-   interactive route. The Decision Snapshot is no longer a step; it's an optional proof via the sample link. */
+   interactive route. */
 const emit = defineEmits<{ message: [] }>();
 
 gsap.registerPlugin(ScrollTrigger);
@@ -338,7 +337,7 @@ onBeforeUnmount(() => {
           <li v-for="st in steps" :key="st">{{ st }}</li>
           <li class="closing__steps-last">
             If you know what to change, we scope the build. If not, a Diagnostic finds it first.
-            <a class="closing__sample" :href="SAMPLE_SNAPSHOT_URL" target="_blank" rel="noopener"
+            <a class="closing__sample" href="/samples/sample-diagnostic-aegisflow.pdf" target="_blank" rel="noopener"
               >Want to see how I think first? See a sample <span aria-hidden="true">&rarr;</span></a
             >
           </li>

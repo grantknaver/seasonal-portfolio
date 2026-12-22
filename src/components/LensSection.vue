@@ -9,7 +9,6 @@ import { useMainStore } from '../stores/main';
 import { TopicName } from '../shared/constants/topicName';
 import { openTeardownBooking } from 'src/shared/constants/booking';
 import ProcessPaths from './ProcessPaths.vue';
-import TeardownExample from './TeardownExample.vue';
 import SampleDiagnostic from './SampleDiagnostic.vue';
 
 const mainStore = useMainStore();
@@ -25,11 +24,6 @@ const chapters = [
     id: 'lens-paths',
     title: 'How it starts',
     sub: 'Everyone starts with a free 20-minute call. What happens next depends on what you already know.',
-  },
-  {
-    id: 'lens-teardown',
-    title: 'What a Decision Snapshot looks like',
-    sub: 'Optional, if you want to see how I think first: a short, focused review of your product.',
   },
   {
     id: 'lens-lenses',
@@ -57,7 +51,7 @@ const lens = ref<LensDetails[]>([
   {
     name: Lens.Clarity,
     id: uuidv4(),
-    question: 'Can the user understand what the product is, what matters, and what’s being asked of them?',
+    question: 'Do people get what this is and what to do next?',
     signals: [
       'Visitors leave the first screen without scrolling or clicking',
       'Sales calls start with “so what exactly does it do?”',
@@ -74,7 +68,7 @@ const lens = ref<LensDetails[]>([
   {
     name: Lens.Trust,
     id: uuidv4(),
-    question: 'Is there enough evidence, feedback, control, and consistency to feel confident moving forward?',
+    question: 'What makes people hesitate or back out?',
     signals: [
       'Healthy time on page, but weak demo, signup, or contact rates',
       'Prospects ask for proof or security details before engaging',
@@ -91,7 +85,7 @@ const lens = ref<LensDetails[]>([
   {
     name: Lens.Momentum,
     id: uuidv4(),
-    question: 'Does the experience help people progress, or create hesitation, dead ends, and doubt about the next step?',
+    question: 'Does this keep people moving forward?',
     signals: [
       'People click the CTA, then drop off in the form or onboarding',
       'Visitors reach the end of a page with nowhere clear to go',
@@ -109,7 +103,7 @@ const lens = ref<LensDetails[]>([
   {
     name: Lens.AILegibility,
     id: uuidv4(),
-    question: 'Can the user see what the AI is doing, what informed its output, its limits, and what they can do next?',
+    question: 'Can people follow what the AI is doing, and why?',
     signals: [
       'Users re-run prompts or ignore output they don’t understand',
       'Support tickets asking what the AI did or where an answer came from',
@@ -214,10 +208,21 @@ onBeforeUnmount(() => io?.disconnect());
         </template>
         <div class="chapter__body">
           <ProcessPaths />
+          <section class="deliverables">
+            <h3 class="q-ma-none">What you get in a Diagnostic</h3>
+            <ul class="q-ma-none">
+              <li>A quick read through all four lenses</li>
+              <li>Prioritized findings, with evidence</li>
+              <li>Recommended direction</li>
+              <li>Implementation guidance</li>
+              <li>A prioritized action plan</li>
+              <li>A live walkthrough</li>
+            </ul>
+          </section>
         </div>
       </q-expansion-item>
 
-      <!-- 2. Decision Snapshot (with what 150 reviews taught me) -->
+      <!-- 2. Lenses -->
       <q-expansion-item
         :id="chapters[1].id"
         class="chapter"
@@ -231,47 +236,6 @@ onBeforeUnmount(() => io?.disconnect());
             <div>
               <h2 class="q-my-none">{{ chapters[1].title }}</h2>
               <p class="q-ma-none">{{ chapters[1].sub }}</p>
-            </div>
-          </div>
-        </template>
-        <div class="chapter__body">
-          <TeardownExample />
-
-      <!-- What 150 reviews taught me -->
-      <aside class="lesson">
-        <p class="lesson__label q-ma-none">What 150 product reviews taught me</p>
-        <p class="lesson__big q-ma-none">Most products tell too much and show too little.</p>
-        <div class="lesson__vs" aria-hidden="true">
-          <div class="lesson__col">
-            <em>Just telling</em>
-            <span class="lesson__text">“Your order is being processed and will ship soon.”</span>
-          </div>
-          <div class="lesson__col lesson__col--show">
-            <em>Showing and telling</em>
-            <span class="lesson__track">
-              <i class="on">Paid</i><b></b><i class="on">Packed</i><b class="dim"></b><i>Shipped</i>
-            </span>
-            <span class="lesson__note">Ships Thursday</span>
-          </div>
-        </div>
-      </aside>
-        </div>
-      </q-expansion-item>
-
-      <!-- 3. Lenses -->
-      <q-expansion-item
-        :id="chapters[2].id"
-        class="chapter"
-        group="lens-chapters"
-        expand-icon-class="chapter__icon"
-        @after-show="onShown(chapters[2].id)"
-      >
-        <template #header>
-          <div class="chapter__head">
-            <span class="chapter__n">3</span>
-            <div>
-              <h2 class="q-my-none">{{ chapters[2].title }}</h2>
-              <p class="q-ma-none">{{ chapters[2].sub }}</p>
             </div>
           </div>
         </template>
@@ -364,20 +328,20 @@ onBeforeUnmount(() => io?.disconnect());
         </div>
       </q-expansion-item>
 
-      <!-- 4. Sample diagnostic -->
+      <!-- 3. Sample diagnostic -->
       <q-expansion-item
-        :id="chapters[3].id"
+        :id="chapters[2].id"
         class="chapter"
         group="lens-chapters"
         expand-icon-class="chapter__icon"
-        @after-show="onShown(chapters[3].id)"
+        @after-show="onShown(chapters[2].id)"
       >
         <template #header>
           <div class="chapter__head">
-            <span class="chapter__n">4</span>
+            <span class="chapter__n">3</span>
             <div>
-              <h2 class="q-my-none">{{ chapters[3].title }}</h2>
-              <p class="q-ma-none">{{ chapters[3].sub }}</p>
+              <h2 class="q-my-none">{{ chapters[2].title }}</h2>
+              <p class="q-ma-none">{{ chapters[2].sub }}</p>
             </div>
           </div>
         </template>
@@ -1008,118 +972,32 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
   line-height: 1.45;
 }
 
-/* ---------- Close ---------- */
-
-.lesson {
+.deliverables {
   display: grid;
-  gap: 0.6rem;
-  padding: 1.2rem 1.25rem;
-  border-radius: 0.9rem;
-  background: $ink;
-  color: #fff;
-}
-
-.lesson__label {
-  color: #9ec0ff;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.lesson__big {
-  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
-}
-
-.lesson__more {
-  margin-top: 0.35rem;
-}
-
-.lesson__body {
-  max-width: 44rem;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 0.92rem;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  background: $soft;
+  border-radius: 0.75rem;
+  font-size: 0.9rem;
   line-height: 1.5;
-}
 
-.lesson__vs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem;
-  margin-top: 0.3rem;
-}
-
-.lesson__col {
-  display: grid;
-  gap: 0.45rem;
-  align-content: start;
-  padding: 0.8rem 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 0.7rem;
-  background: rgba(255, 255, 255, 0.05);
-
-  em {
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 0.66rem;
-    font-style: normal;
+  h3 {
+    font-size: 1.05rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    line-height: 1.3;
   }
 
-  &--show {
-    border-color: rgba(158, 192, 255, 0.5);
-    background: rgba(18, 96, 240, 0.18);
-  }
-}
-
-.lesson__text {
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 0.88rem;
-  font-style: italic;
-  line-height: 1.4;
-}
-
-.lesson__track {
-  display: flex;
-  gap: 0.35rem;
-  align-items: center;
-
-  i {
-    padding: 0.15rem 0.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 999px;
-    color: rgba(255, 255, 255, 0.55);
-    font-size: 0.72rem;
-    font-style: normal;
-    font-weight: 700;
-
-    &.on {
-      border-color: #5fd39a;
-      background: rgba(95, 211, 154, 0.15);
-      color: #8ff0bf;
-    }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 0.3rem 1.5rem;
+    padding-left: 1.2rem;
   }
 
-  b {
-    flex: 1;
-    min-width: 0.6rem;
-    height: 2px;
-    background: #5fd39a;
-
-    &.dim {
-      background: rgba(255, 255, 255, 0.25);
-    }
+  li::marker {
+    color: $blue;
   }
-}
-
-.lesson__note {
-  color: #fff;
-  font-size: 0.86rem;
-  font-weight: 700;
 }
 
 .chapter {
@@ -1264,10 +1142,6 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   .lens-close__btns {
     flex-direction: column;
-  }
-
-  .lesson__vs {
-    grid-template-columns: 1fr;
   }
 
 

@@ -12,8 +12,6 @@ import {
 import { useViewport } from 'src/shared/utils/viewWidth';
 import { TEARDOWN_BOOKING_URL } from 'src/shared/constants/booking';
 import ClientResultsStrip from './ClientResultsStrip.vue';
-import SampleSnapshotPreview from './SampleSnapshotPreview.vue';
-import { SAMPLE_SNAPSHOT_URL } from 'src/shared/constants/sampleSnapshot';
 
 const form = reactive({
   name: '',
@@ -37,7 +35,7 @@ const { isHuman, packageInterestText } = storeToRefs(mainStore);
 const { lgBreakpoint, width } = useViewport();
 const isResponsive = computed(() => width.value < lgBreakpoint);
 
-/* One way to start: a free 20-minute call. A Snapshot, Diagnostic or build gets discussed there.
+/* One way to start: a free 20-minute call. A Diagnostic or build gets discussed there.
    Anyone who already knows what they want can send a message instead. */
 const BOOKING_URL = TEARDOWN_BOOKING_URL;
 const formRef = ref<HTMLElement | null>(null);
@@ -153,15 +151,10 @@ const sendEmail = async () => {
           <ul class="takeaway__list q-ma-none">
             <li><b>Know what to change?</b> We scope the build in a Scope Review.</li>
             <li><b>Not sure yet?</b> A Diagnostic finds what to change first.</li>
-            <li><b>Want proof first?</b> I can put together a short Decision Snapshot on your product.</li>
           </ul>
-          <a class="takeaway__sample" :href="SAMPLE_SNAPSHOT_URL" target="_blank" rel="noopener"
-            >See a sample Snapshot (made-up company) &rarr;</a
+          <a class="takeaway__sample" href="/samples/sample-diagnostic-aegisflow.pdf" target="_blank" rel="noopener"
+            >See a sample Diagnostic &rarr;</a
           >
-        </div>
-        <!-- The sample Snapshot (a made-up company): opens the full PDF. -->
-        <div class="takeaway__thumb">
-          <SampleSnapshotPreview compact />
         </div>
       </div>
 
@@ -323,10 +316,6 @@ $line: rgba(18, 96, 240, 0.18);
 }
 
 .takeaway {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1.1rem;
-  align-items: center;
   padding: 0.8rem 0.95rem;
   border: 1px solid rgba(18, 96, 240, 0.22);
   border-left: 3px solid $blue;
@@ -340,21 +329,6 @@ $line: rgba(18, 96, 240, 0.18);
 .takeaway__copy {
   display: grid;
   gap: 0.35rem;
-}
-
-/* The sample Snapshot's pages, fanned like paper on a desk; clicking opens the PDF. */
-.takeaway__thumb {
-  align-self: center;
-
-  @media (max-width: 599px) {
-    display: none;
-  }
-}
-
-@media (max-width: 599px) {
-  .takeaway {
-    grid-template-columns: 1fr;
-  }
 }
 
 .takeaway__list {

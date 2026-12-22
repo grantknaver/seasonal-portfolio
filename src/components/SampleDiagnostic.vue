@@ -3,7 +3,7 @@ import { useMainStore } from '../stores/main';
 import { TopicName } from '../shared/constants/topicName';
 
 /* A short version of the sample Diagnostic PDF (AegisFlow): the quick read, the top problems,
-   and what to fix first. The full 8-page version is linked below.
+   and what to fix first. The full 9-page version is linked below.
    Each problem links to a real build that fixes the same kind of thing. */
 const PDF = '/samples/sample-diagnostic-aegisflow.pdf';
 const mainStore = useMainStore();
@@ -23,7 +23,7 @@ const findings = [
     lenses: ['Clarity', 'Trust'],
     title: '“Ready” shows before the review is actually done.',
     text: 'All 12 checks passed, so it says Ready. But a person still has to sign off.',
-    fix: 'Show each stage: checks done → waiting on a person → approved.',
+    fix: 'Make it obvious whether a person has approved it or only the checks have passed.',
     build: 'AgentGate',
   },
   {
@@ -32,7 +32,7 @@ const findings = [
     lenses: ['AI legibility', 'Trust'],
     title: 'The AI says “High risk,” but not why.',
     text: 'It looks like a final answer, with nothing to check it against.',
-    fix: 'Put the reasons, the evidence, and how sure the AI is right next to the label.',
+    fix: 'Let people verify the AI’s rating right where they see it.',
     build: 'Futureframe',
   },
   {
@@ -41,16 +41,16 @@ const findings = [
     lenses: ['Momentum', 'Clarity'],
     title: 'System steps and people steps are mixed together.',
     text: '“2 of 3” doesn’t say who the last step is waiting on.',
-    fix: 'Show what the system finished, who’s up next, and the one thing to do now.',
+    fix: 'Make it clear what’s finished, what’s left, and who it’s waiting on.',
     build: 'Readbot',
   },
 ];
 
 
 const firstSteps = [
-  { n: 1, what: 'Replace “Ready” with clear stages', lens: 'Clarity + Trust' },
-  { n: 2, what: 'Show why the AI made each call', lens: 'AI legibility + Trust' },
-  { n: 3, what: 'Separate system steps from people steps', lens: 'Momentum + Clarity' },
+  { n: 1, what: 'Make the real state of a review unmistakable', lens: 'Clarity + Trust' },
+  { n: 2, what: 'Make AI risk ratings checkable', lens: 'AI legibility + Trust' },
+  { n: 3, what: 'Make ownership clear', lens: 'Momentum + Clarity' },
   { n: 4, what: 'Turn every failed check into a task with an owner', lens: 'Momentum' },
   { n: 5, what: 'Record why decisions were made, not just that they happened', lens: 'Trust + AI legibility' },
 ];
@@ -122,11 +122,12 @@ const firstSteps = [
 
     <div class="diag__foot">
       <p class="q-ma-none">
-        A made-up product, in the same format I use for real Diagnostics: what to build, in what
-        order. The build is a separate step, by your team or by me.
+        A made-up product, in the same format I use for real Diagnostics. What needs to
+        change, why it matters, and what to tackle first. Working out how is the next step, and we
+        scope that together.
       </p>
       <a class="pdf-link" :href="PDF" target="_blank" rel="noopener">
-        See the full sample Diagnostic (PDF, 8 pages) &rarr;
+        See the full sample Diagnostic (PDF, 9 pages) &rarr;
       </a>
     </div>
   </div>
