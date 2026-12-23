@@ -65,39 +65,31 @@ const leavers = [
 ] as const;
 
 /* Hold length: a little more than one screen of scrolling. */
-const holdLength = () => Math.round(window.innerHeight * 1.1);
+const holdLength = () => Math.round(window.innerHeight * 0.75);
 
 const buildScrub = (root: HTMLElement) => {
   const q = <T extends Element = HTMLElement>(sel: string) =>
     root.querySelector<T & HTMLElement>(sel);
   const qa = (sel: string) => [...root.querySelectorAll<HTMLElement>(sel)];
-  const eyebrow = q('.loom-intro__eyebrow');
-  const title = q('.loom-intro__title');
-  const lead = q('.loom-intro__lead');
-  const costs = q('.loom-intro__costs');
-  const media = q('.loom-intro__media');
   const next = q('.loom-intro__next');
 
   /* refreshPriority -1: measured after the hero's pin above it (the trust section's triggers
      use -2 so they measure after this pin). */
-  /* 1. While it rises: the headline arrives, so the section never scrolls in empty. */
-  const entry = gsap.timeline({
-    defaults: { ease: 'power2.out' },
+  // Keep the heading visible. Supporting details settle before the pin.
+  gsap.fromTo(qa('.loom-intro__lead, .loom-intro__costs, .loom-intro__media'), { y: 18, opacity: 0.72 }, {
+    y: 0,
+    opacity: 1,
+    stagger: 0.08,
+    ease: 'power2.out',
     scrollTrigger: {
       trigger: root,
-      start: 'top 75%',
-      end: 'top 10%',
-      scrub: 0.6,
+      start: 'top bottom',
+      end: 'top 55%',
+      scrub: true,
       refreshPriority: -1,
     },
   });
-  if (eyebrow)
-    entry.fromTo(eyebrow, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 0);
-  if (title)
-    entry.fromTo(title, { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 0.12);
 
-  /* 2. The hold: everything else sequences in with the scroll, then a short rest on the
-     finished state before the section moves on. */
   const hold = gsap.timeline({
     defaults: { ease: 'power2.out' },
     scrollTrigger: {
@@ -112,17 +104,7 @@ const buildScrub = (root: HTMLElement) => {
       invalidateOnRefresh: true,
     },
   });
-  if (lead) hold.fromTo(lead, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.35 }, 0);
-  if (costs)
-    hold.fromTo(costs, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.35 }, 0.12);
-  if (media)
-    hold.fromTo(
-      media,
-      { autoAlpha: 0, y: 40, scale: 0.94 },
-      { autoAlpha: 1, y: 0, scale: 1, duration: 0.55 },
-      0.2,
-    );
-  if (next) hold.fromTo(next, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 0.65);
+  if (next) hold.fromTo(next, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 0.15);
   hold.to({}, { duration: 0.35 }); // rest on the finished state
 
   /* 3. Background: the grid drifts and the network draws in, across the rise and the hold. */
@@ -229,7 +211,7 @@ onMounted(() => {
         io?.disconnect();
       }
     },
-    { threshold: 0.25 },
+    { threshold: 0 },
   );
   io.observe(rootRef.value);
 });
@@ -865,9 +847,10 @@ $ease: cubic-bezier(0.22, 1, 0.36, 1);
 
 /* ---------- Reveal ---------- */
 
-.loom-intro__copy > *,
+.loom-intro__lead,
+.loom-intro__costs,
 .loom-intro__media {
-  opacity: 0;
+  opacity: 0.72;
   transform: translateY(16px);
   transition:
     opacity 0.8s $ease,

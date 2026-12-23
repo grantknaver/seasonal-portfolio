@@ -66,9 +66,9 @@ if (DEBUG_JANK) {
    Tune these four numbers to retime the whole pinned entrance. */
 const VIEWPORT_DROP = 40; // px the framed viewport rests below its final position
 const NAV_AT = 0.85; // when the menu buttons start popping in
-const COPY_AT = 1.2; // when the first line of copy starts
+const COPY_AT = 0; // when the first line of copy starts
 const COPY_STAGGER = 0.2; // gap between each line, top to bottom
-const INTRO_START = 'top 75%'; // trust intro starts when the section is a quarter of the way into view
+const INTRO_START = 'top bottom';
 const INTRO_SPEED = 1.25; // trust intro playback speed while the section rises
 const INTRO_CATCH_UP = 2.6; // ...and if the pin engages before it's finished
 const PIN_HOLD = 0.6; // opening hold of the trust pin, in timeline units (~300px of scroll)
@@ -767,11 +767,7 @@ const buildScene = () => {
 
     /* ---------- Desktop: pinned + scrubbed ---------- */
 
-    /* Copy A animates line by line, top to bottom — eyebrow, headline, support.
-       The container stays at opacity 1 so the scrub can still fade the group out. */
-    const copyALines = Array.from(copyA.children).filter(
-      (n): n is HTMLElement => n instanceof HTMLElement,
-    );
+    const copyALines = Array.from(copyA.querySelectorAll<HTMLElement>('.trust-support, .trust-questions'));
 
     /* Menu buttons. Fall back to fading the whole nav if the inner markup
        doesn't expose individual controls — never transform .trust-nav itself,
@@ -785,11 +781,7 @@ const buildScene = () => {
     gsap.set(copyA, { opacity: 1 });
     gsap.set(copyB, { opacity: 0 });
 
-    if (copyALines.length) {
-      gsap.set(copyALines, { autoAlpha: 0, y: 22, willChange: 'transform, opacity' });
-    } else {
-      gsap.set(copyA, { opacity: 0 });
-    }
+    gsap.set(copyALines, { opacity: 0.75, y: 14, willChange: 'transform, opacity' });
 
     if (viewport) {
       gsap.set(viewport, { y: VIEWPORT_DROP, willChange: 'transform', force3D: true });
@@ -856,16 +848,11 @@ const buildScene = () => {
       );
     }
 
-    /* 3. Copy comes in line by line, top to bottom. */
-    if (copyALines.length) {
-      introTl.to(
-        copyALines,
-        { autoAlpha: 1, y: 0, duration: 0.75, ease: 'power2.out', stagger: COPY_STAGGER },
-        COPY_AT,
-      );
-    } else {
-      introTl.to(copyA, { opacity: 1, duration: 1, ease: 'power1.out' }, COPY_AT);
-    }
+    introTl.to(
+      copyALines,
+      { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out', stagger: COPY_STAGGER },
+      COPY_AT,
+    );
 
     /* 4. The scroll cue, once the frame has settled. */
     const cueAt = COPY_AT + COPY_STAGGER * Math.max(copyALines.length - 1, 0) + 0.55;
@@ -881,18 +868,10 @@ const buildScene = () => {
     const startIntro = () => {
       if (introStarted) return;
       introStarted = true;
-      /* Decode both trust frames + settle one frame before the intro plays. */
-      void decodeImagesIn(section)
-        .then(twoFrames)
-        .then(() => {
-          if (disposed) {
-            if (viewport) gsap.set(viewport, { y: 0, willChange: 'auto' });
-            return;
-          }
-          watchJank(introTl, 'trust-desktop');
-          if (pinned) introTl.timeScale(INTRO_CATCH_UP);
-          introTl.play();
-        });
+      // Image decoding already starts one viewport ahead. Never block the copy on it.
+      watchJank(introTl, 'trust-desktop');
+      if (pinned) introTl.timeScale(INTRO_CATCH_UP);
+      introTl.play();
     };
 
     /* Start the intro while the section is still rising into view. */
@@ -949,12 +928,9 @@ const buildScene = () => {
       );
     }
     trustTl
-      .fromTo(
-        copyA,
-        { opacity: 1 },
-        { opacity: 0, ease: 'none', duration: 0.9, immediateRender: false },
-        D + 0.2,
-      )
+      // Swap the two messages together so pausing mid-scroll never leaves a blank column.
+      .set(copyA, { autoAlpha: 0 }, D + 1.1)
+      .set(copyB, { autoAlpha: 1 }, D + 1.1)
       .fromTo(
         imgB,
         { opacity: 0 },
@@ -974,12 +950,6 @@ const buildScene = () => {
         { scale: PHOTO_HELD },
         { scale: 1, ease: 'sine.inOut', duration: 1.6, immediateRender: false },
         D + 0.3,
-      )
-      .fromTo(
-        copyB,
-        { opacity: 0 },
-        { opacity: 1, ease: 'none', duration: 1.1, immediateRender: false },
-        D + 1.0,
       );
     trustTl.fromTo(
       glow,
@@ -2224,6 +2194,10 @@ $trust-radius: clamp(1.75rem, 2.6vw, 3rem); /* soft, organic corners on the phot
 
   .trust-copy {
     opacity: 0;
+
+    &:first-child {
+      opacity: 1;
+    }
     position: absolute;
     inset: 0;
     display: flex;

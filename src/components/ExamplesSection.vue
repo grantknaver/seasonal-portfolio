@@ -54,20 +54,6 @@ interface ShowcaseItem {
 
 const items: ShowcaseItem[] = [
   {
-    id: 'agentgate',
-    title: 'AgentGate',
-    kind: 'Demo',
-    tags: ['AI legibility', 'Trust'],
-    what: 'Can an AI agent approve a $1,200 refund? Follow the request to see which checks give the agent permission to act.',
-    why: 'The team can review the agent’s identity, its authority, and the policy behind the decision before handing it this kind of work.',
-    url: 'https://agentgate-bpb.pages.dev/',
-    a: agentgateA,
-    b: agentgateB,
-    stateA: 'Checks resolving',
-    stateB: 'Authorized',
-    featured: true,
-  },
-  {
     id: 'parallax',
     title: 'Parallax',
     kind: 'Demo',
@@ -81,6 +67,20 @@ const items: ShowcaseItem[] = [
     stateB: 'Independent analysis, Vetting and Confirm findings',
     badge: 'Demo · Sample data',
     linkLabel: 'View demo',
+    featured: true,
+  },
+  {
+    id: 'agentgate',
+    title: 'AgentGate',
+    kind: 'Demo',
+    tags: ['AI legibility', 'Trust'],
+    what: 'Can an AI agent approve a $1,200 refund? Follow the request to see which checks give the agent permission to act.',
+    why: 'The team can review the agent’s identity, its authority, and the policy behind the decision before handing it this kind of work.',
+    url: 'https://agentgate-bpb.pages.dev/',
+    a: agentgateA,
+    b: agentgateB,
+    stateA: 'Checks resolving',
+    stateB: 'Authorized',
     featured: true,
   },
   {
@@ -154,8 +154,8 @@ const featured = items.filter((i) => i.featured);
 
 /* Connect common product opportunities to the corresponding demo. */
 const bridge = [
-  { id: 'agentgate', lens: 'Trust', finding: 'Show when an AI action is authorized', build: 'AgentGate' },
   { id: 'parallax', lens: 'AI legibility', finding: 'Make multi-agent decisions easy to follow and review', build: 'Parallax' },
+  { id: 'agentgate', lens: 'Trust', finding: 'Show when an AI action is authorized', build: 'AgentGate' },
   { id: 'futureframe', lens: 'AI legibility', finding: 'Help people evaluate an AI answer', build: 'Futureframe' },
   { id: 'robot', lens: 'Momentum', finding: 'Make progress visible as the system works', build: 'Readbot' },
   { id: 'whenthen', lens: 'Clarity', finding: 'Explain a technical offer in one screen', build: 'WhenThen' },

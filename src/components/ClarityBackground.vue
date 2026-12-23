@@ -1241,6 +1241,13 @@ $scroll: '#right-top-decoration, #sidebar, #button-card';
   height: 100%;
 }
 
+// Keep the blue SVG button behind Clarity and clear of the About label.
+@media (max-width: 1810px) {
+  #cta {
+    translate: 0 15%;
+  }
+}
+
 /* ---------- Proof overlays ---------- */
 
 .bg-proof {
@@ -1367,6 +1374,10 @@ $scroll: '#right-top-decoration, #sidebar, #button-card';
 /* Sidebar: pops out of the middle control like a tooltip */
 .bg-proof--clarity {
   top: 57.2%;
+  // Clear the About tile where the left gutter is too narrow for the card.
+  @media (max-width: 1810px) {
+    top: calc(50% + 10.5rem);
+  }
   left: 9.2%;
   width: clamp(215px, 14.5%, 270px);
   transform-origin: 0 50%;

@@ -143,39 +143,31 @@ let ctx: gsap.Context | null = null;
 let mm: gsap.MatchMedia | null = null;
 let enterIo: IntersectionObserver | null = null;
 
-/* Desktop: like the Loom section, everything is tied to the scroll and reverses when you scroll
-   back up. As the section rises, the eyebrow and headline arrive. Then it holds for about a
-   screen while the lead and button come in, and only after that the card slides in from the
-   right and its route draws. The grid and glow drift in behind it. */
-const holdLength = () => Math.round(window.innerHeight * 1.1);
+// The steps enter before the pin. The interactive route draws during the hold.
+const holdLength = () => Math.round(window.innerHeight * 0.75);
 
 const buildScrub = (root: HTMLElement) => {
   const q = (sel: string) => root.querySelector<HTMLElement>(sel);
-  const eyebrow = q('.closing__eyebrow');
-  const title = q('.closing__title');
   const rest = [
     ...root.querySelectorAll<HTMLElement>('.closing__steps > li'),
     q('.closing__cta'),
     q('.closing__meta'),
   ].filter((el): el is HTMLElement => !!el);
 
-  /* 1. Rising: the headline arrives, so the section never scrolls in empty. */
-  const rise = gsap.timeline({
-    defaults: { ease: 'power2.out' },
+  gsap.from(rest, {
+    opacity: 0.75,
+    y: 16,
+    stagger: 0.08,
+    ease: 'power2.out',
     scrollTrigger: {
       trigger: root,
-      start: 'top 80%',
-      end: 'top 10%',
-      scrub: 0.6,
-      refreshPriority: -3, // measured after every pin above it
+      start: 'top bottom',
+      end: 'top 55%',
+      scrub: true,
+      refreshPriority: -3,
     },
   });
-  if (eyebrow)
-    rise.fromTo(eyebrow, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 0);
-  if (title)
-    rise.fromTo(title, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 0.15);
 
-  /* 2. The hold: the rest of the copy, a beat, then the card and its route. */
   const hold = gsap.timeline({
     defaults: { ease: 'power2.out' },
     scrollTrigger: {
@@ -190,41 +182,33 @@ const buildScrub = (root: HTMLElement) => {
       invalidateOnRefresh: true,
     },
   });
-  if (rest.length) {
-    hold.fromTo(
-      rest,
-      { autoAlpha: 0, y: 28 },
-      { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.14 },
-      0,
-    );
-  }
   hold
     .fromTo(
       '.closing__panel',
       { autoAlpha: 0, x: 180, rotate: 2 },
       { autoAlpha: 1, x: 0, rotate: 0, duration: 0.5 },
-      0.75,
+      0,
     )
     .fromTo(
       '.node',
       { autoAlpha: 0, scale: 0.8 },
       { autoAlpha: 1, scale: 1, duration: 0.22, stagger: 0.1, ease: 'back.out(2)' },
-      1.1,
+      0.35,
     )
-    .fromTo('.link__fill', { scaleX: 0 }, { scaleX: 1, duration: 0.18, stagger: 0.1 }, 1.2)
+    .fromTo('.link__fill', { scaleX: 0 }, { scaleX: 1, duration: 0.18, stagger: 0.1 }, 0.45)
     .fromTo(
       '.try-note__text',
       { autoAlpha: 0, x: -8 },
       { autoAlpha: 1, x: 0, duration: 0.15 },
-      1.28,
+      0.53,
     )
     .fromTo(
       '.try-note__line, .try-note__head',
       { strokeDashoffset: 1 },
       { strokeDashoffset: 0, duration: 0.15, stagger: 0.08 },
-      1.3,
+      0.55,
     )
-    .call(startHint, undefined, 1.4)
+    .call(startHint, undefined, 0.65)
     .to({}, { duration: 0.35 }); // rest on the finished state
 
   /* 3. Depth: the grid and one soft glow drift in across the rise and the hold. */
@@ -249,8 +233,8 @@ const buildScrub = (root: HTMLElement) => {
 const buildOnce = (root: HTMLElement) => {
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
   tl.fromTo(
-    '.closing__copy > *',
-    { autoAlpha: 0, y: 26 },
+    '.closing__steps, .closing__cta, .closing__meta',
+    { autoAlpha: 0.75, y: 16 },
     { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.1, clearProps: 'transform' },
   )
     .fromTo(
@@ -287,7 +271,7 @@ const buildOnce = (root: HTMLElement) => {
         tl.play();
       }
     },
-    { threshold: 0.2 },
+    { threshold: 0 },
   );
   enterIo.observe(root);
 };
@@ -337,9 +321,6 @@ onBeforeUnmount(() => {
           <li v-for="st in steps" :key="st">{{ st }}</li>
           <li class="closing__steps-last">
             If you know what to change, we scope the build. If not, a Diagnostic finds it first.
-            <a class="closing__sample" href="/samples/sample-diagnostic-aegisflow.pdf" target="_blank" rel="noopener"
-              >Want to see how I think first? See a sample <span aria-hidden="true">&rarr;</span></a
-            >
           </li>
         </ol>
         <div class="closing__cta">
@@ -351,7 +332,7 @@ onBeforeUnmount(() => {
           </button>
         </div>
         <p class="closing__meta q-ma-none">
-          You’ll leave with useful direction you can act on without committing to an implementation.
+          You’ll leave knowing whether it’s worth fixing and what it would take.
         </p>
       </div>
 
@@ -610,22 +591,6 @@ $bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
       background: $blue;
       color: #fff;
     }
-  }
-}
-
-/* "See a sample first": a quiet text link under the checklist, for people not ready to book. */
-.closing__sample {
-  display: inline-block;
-  margin-top: 0.6rem;
-  color: $blue;
-  font-size: 0.92rem;
-  font-weight: 700;
-  text-decoration: none;
-
-  &:hover,
-  &:focus-visible {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
   }
 }
 
