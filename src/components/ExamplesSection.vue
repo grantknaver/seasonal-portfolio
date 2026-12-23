@@ -8,6 +8,8 @@ import { type PictureData } from '../shared/types/pictureData';
 
 import agentgateA from 'src/assets/examples/agentgate-a.jpg?w=720;1200&format=avif;webp;jpg&as=picture';
 import agentgateB from 'src/assets/examples/agentgate-b.jpg?w=720;1200&format=avif;webp;jpg&as=picture';
+import parallaxReview from 'src/assets/examples/parallax-review.png?w=720;1200&format=avif;webp;jpg&as=picture';
+import parallax from 'src/assets/examples/parallax.png?w=720;1200&format=avif;webp;jpg&as=picture';
 import futureframeA from 'src/assets/examples/futureframe-a.jpg?w=720;1200&format=avif;webp;jpg&as=picture';
 import futureframeB from 'src/assets/examples/futureframe-b.jpg?w=720;1200&format=avif;webp;jpg&as=picture';
 import fizzcoA from 'src/assets/examples/fizzco-a.jpg?w=720;1200&format=avif;webp;jpg&as=picture';
@@ -43,6 +45,8 @@ interface ShowcaseItem {
   a: PictureData;
   b?: PictureData;
   stateA: string;
+  linkLabel?: string;
+  badge?: string;
   stateB?: string;
   featured?: boolean;
   live?: boolean;
@@ -61,6 +65,22 @@ const items: ShowcaseItem[] = [
     b: agentgateB,
     stateA: 'Checks resolving',
     stateB: 'Authorized',
+    featured: true,
+  },
+  {
+    id: 'parallax',
+    title: 'Parallax',
+    kind: 'Demo',
+    tags: ['AI orchestration', 'AI legibility'],
+    what: 'Find out where you lose people. I built Parallax to give me a first draft. I bring my own analysis to that draft, set the priorities, and write the recommendations you receive.',
+    why: 'Follow a prepared demo of a fictional payroll signup. Four AI agents examine the same screen independently, a fifth challenges their findings, and a sixth turns what holds up into a draft Diagnostic.',
+    url: 'https://parallax.glkfreelance.com',
+    a: parallax,
+    b: parallaxReview,
+    stateA: 'Find out where you lose people',
+    stateB: 'Independent analysis, Vetting and Confirm findings',
+    badge: 'Demo · Sample data',
+    linkLabel: 'View demo',
     featured: true,
   },
   {
@@ -132,9 +152,10 @@ const items: ShowcaseItem[] = [
 
 const featured = items.filter((i) => i.featured);
 
-/* Connect common product opportunities to the corresponding live demo. */
+/* Connect common product opportunities to the corresponding demo. */
 const bridge = [
   { id: 'agentgate', lens: 'Trust', finding: 'Show when an AI action is authorized', build: 'AgentGate' },
+  { id: 'parallax', lens: 'AI legibility', finding: 'Make multi-agent decisions easy to follow and review', build: 'Parallax' },
   { id: 'futureframe', lens: 'AI legibility', finding: 'Help people evaluate an AI answer', build: 'Futureframe' },
   { id: 'robot', lens: 'Momentum', finding: 'Make progress visible as the system works', build: 'Readbot' },
   { id: 'whenthen', lens: 'Clarity', finding: 'Explain a technical offer in one screen', build: 'WhenThen' },
@@ -207,7 +228,9 @@ onMounted(() => {
     },
     { threshold: 0.45 },
   );
-  cards.forEach((c) => io!.observe(c));
+  cards.forEach((card) => {
+    if (card.querySelector('.ex-frame--b')) io!.observe(card);
+  });
 });
 
 onBeforeUnmount(() => {
@@ -229,8 +252,8 @@ onBeforeUnmount(() => {
         <h2 class="q-mt-none q-mb-sm">See the product changes in action</h2>
         <p class="lead q-ma-none">
           {{ preview
-            ? 'Two live demos show how buyers can grasp a technical offer and how teams can follow an AI decision.'
-            : 'Explore live demonstrations of clearer technical offers, more usable AI, and motion that guides attention.' }}
+            ? 'Three demos show how to make technical products easier to understand, check when AI can act, and coordinate multiple agents while keeping people in control.'
+            : 'Explore demonstrations of clearer technical offers, more usable AI, and motion that guides attention.' }}
         </p>
       </header>
 
@@ -256,9 +279,9 @@ onBeforeUnmount(() => {
         <article
           class="ex-card ex-card--featured"
           :data-card="it.id"
-          @pointerenter="onHover(it.id, $event)"
+          @pointerenter="it.b && onHover(it.id, $event)"
         >
-          <a class="ex-media" :href="it.url" target="_blank" rel="noopener noreferrer" :aria-label="`Open ${it.title} live`">
+          <a class="ex-media" :href="it.url" target="_blank" rel="noopener noreferrer" :aria-label="it.badge ? `Open ${it.title} · ${it.badge}` : `Open ${it.title} live`">
             <picture class="ex-frame">
               <source v-for="(s, k) in it.a.sources" :key="k" :srcset="s" :type="`image/${k}`" sizes="(min-width: 1440px) 900px, 95vw" />
               <img :src="it.a.img.src" :alt="`${it.title}: ${it.stateA}`" loading="lazy" decoding="async" />
@@ -267,7 +290,8 @@ onBeforeUnmount(() => {
               <source v-for="(s, k) in it.b.sources" :key="k" :srcset="s" :type="`image/${k}`" sizes="(min-width: 1440px) 900px, 95vw" />
               <img :src="it.b.img.src" :alt="`${it.title}: ${it.stateB}`" loading="lazy" decoding="async" />
             </picture>
-            <span class="ex-state">
+            <span v-if="it.badge" class="ex-state">{{ it.badge }}</span>
+            <span v-else-if="it.b" class="ex-state">
               <i :class="{ 'is-on': resolved[it.id] }"></i>
               {{ resolved[it.id] ? it.stateB : it.stateA }}
             </span>
@@ -282,7 +306,7 @@ onBeforeUnmount(() => {
               <p class="ex-what q-ma-none">{{ it.what }}</p>
               <p v-if="!preview" class="ex-why q-ma-none">{{ it.why }}</p>
               <a class="ex-link" :href="it.url" target="_blank" rel="noopener noreferrer">
-                Open live <q-icon :name="mdiOpenInNew" size="16px" />
+                {{ it.linkLabel ?? 'Open live' }} <q-icon :name="mdiOpenInNew" size="16px" />
               </a>
             </div>
           </div>
@@ -523,6 +547,11 @@ $line: rgba(18, 96, 240, 0.18);
     aspect-ratio: 2 / 1;
   }
 
+  &[data-card='parallax'] .ex-frame img {
+    object-fit: contain;
+    background: #f5f3ee;
+  }
+
   .ex-body--split {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 1.25rem;
@@ -586,6 +615,7 @@ $line: rgba(18, 96, 240, 0.18);
 }
 
 .ex-state {
+  max-width: calc(100% - 1.2rem);
   position: absolute;
   left: 0.6rem;
   bottom: 0.6rem;
@@ -823,9 +853,18 @@ $line: rgba(18, 96, 240, 0.18);
     display: none;
   }
 
-  @media (min-width: tokens.$breakpoint-sm) {
+  @media (min-width: 760px) {
     .ex-sheet {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ex-card--featured {
+      grid-template-rows: auto 1fr;
+      align-content: stretch;
+
+      .ex-col {
+        grid-template-rows: auto 1fr auto;
+      }
     }
 
     .ex-intro,

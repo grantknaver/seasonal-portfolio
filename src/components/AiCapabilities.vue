@@ -37,8 +37,8 @@ const clarixoLogoOk = ref(true);
         <div>
           <h3 class="q-ma-none">AI experience and legibility</h3>
           <p class="q-ma-none">
-            Show what the AI did, where it came from, and when to step in, so people finish the
-            task and trust the result.
+            Help people understand what AI did, what informed its decisions, and when to step in.
+            Give them enough information to judge the result and move forward with confidence.
           </p>
           <figure class="ai-feedback">
             <blockquote class="q-mx-none q-my-sm">“Your earlier feedback was honestly one of the most useful pushes for where this went next.”</blockquote>
@@ -50,10 +50,15 @@ const clarixoLogoOk = ref(true);
           </figure>
         </div>
         <div>
-          <h3 class="q-ma-none">AI integration and augmentation</h3>
+          <h3 class="q-ma-none">AI integration and orchestration</h3>
           <p class="q-ma-none">
-            Add proven AI tools to the product you already have, chosen for fit, cost, privacy,
-            and reliability.
+            Bring AI into the workflows your customers already use. Connect services, coordinate
+            specialized agents, and build in checks so people can decide when to act.
+          </p>
+          <p>
+            <a href="https://parallax.glkfreelance.com" target="_blank" rel="noopener noreferrer">
+              See how the Parallax demo coordinates six AI agents &rarr;
+            </a>
           </p>
         </div>
       </div>

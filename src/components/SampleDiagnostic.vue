@@ -129,6 +129,18 @@ const firstSteps = [
       <a class="pdf-link" :href="PDF" target="_blank" rel="noopener">
         See the full sample Diagnostic (PDF, 9 pages) &rarr;
       </a>
+      <p>
+        <strong>How I turn the draft into your Diagnostic</strong>
+      </p>
+      <p>
+        I go back to your product and weigh the evidence against what your customers are trying
+        to do. I add my own observations, challenge the draft’s conclusions, and decide which
+        changes matter most for your business. Then I write the action plan and walk you through
+        what I’d tackle first and why.
+      </p>
+      <a class="pdf-link" href="https://parallax.glkfreelance.com" target="_blank" rel="noopener noreferrer">
+        Explore the Parallax demo &rarr;
+      </a>
     </div>
   </div>
 </template>
